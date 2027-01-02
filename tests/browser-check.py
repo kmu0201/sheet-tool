@@ -986,7 +986,7 @@ def main():
                 return { vis: m.offsetParent !== null, links: m.querySelectorAll('a').length, fitsX: r.left >= -1 && r.right <= innerWidth + 1,
                          noClip: m.scrollHeight <= m.clientHeight + 1, aria: document.getElementById('navMobileToggle').getAttribute('aria-expanded') };
             }""")
-            check(sheet_ok["vis"] and sheet_ok["links"] == 8 and sheet_ok["fitsX"] and sheet_ok["noClip"] and sheet_ok["aria"] == "true", f"모바일 {w}px ≡ 시트 링크 {sheet_ok['links']}개 · 화면 안 {sheet_ok}")
+            check(sheet_ok["vis"] and sheet_ok["links"] == 11 and sheet_ok["fitsX"] and sheet_ok["noClip"] and sheet_ok["aria"] == "true", f"모바일 {w}px ≡ 시트 링크 {sheet_ok['links']}개 · 화면 안 {sheet_ok}")
             page.keyboard.press("Escape")
             check(not page.locator("#site-menu").is_visible() and page.locator("#navMobileToggle").get_attribute("aria-expanded") == "false", f"모바일 {w}px Escape로 ≡ 시트 닫힘")
             page.click(".nav-tools > summary")

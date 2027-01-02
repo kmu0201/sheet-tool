@@ -48,8 +48,11 @@ def norm(s):
 def main():
     print("== 파일 · 도메인 메타 ==")
     required = [
-        "index.html", "card-analyzer.html", "guide-euckr.html", "about.html", "privacy.html", "terms.html", "404.html",
-        "styles.css", "core.js", "euckr.js", "app.js", "card-core.js", "card-analyzer.js", "share.js", "favicon.svg", "CNAME",
+        "index.html", "card-analyzer.html", "diff-merge.html", "merge-split.html", "mask-sheet.html",
+        "guide-euckr.html", "about.html", "privacy.html", "terms.html", "404.html",
+        "styles.css", "core.js", "euckr.js", "app.js", "card-core.js", "card-analyzer.js",
+        "diff-core.js", "diff-merge.js", "merge-core.js", "merge-split.js", "mask-core.js", "mask-sheet.js",
+        "share.js", "favicon.svg", "CNAME",
         "robots.txt", "sitemap.xml", "ads.txt", "_config.yml", "README.md",
         "vendor/xlsx.full.min.js", "vendor/xlsx.LICENSE.txt", "vendor/README.md",
         "tools/gen-euckr.py", "tests/check-site.py", "tests/browser-check.py",
@@ -69,13 +72,15 @@ def main():
     locs = [e.text.strip() for e in st.findall(".//s:loc", ns)]
     lastmods = [e.text.strip() for e in st.findall(".//s:lastmod", ns)]
     check(locs == ["https://sheettool.modudot.com/", "https://sheettool.modudot.com/card-analyzer.html",
+                   "https://sheettool.modudot.com/diff-merge.html", "https://sheettool.modudot.com/merge-split.html",
+                   "https://sheettool.modudot.com/mask-sheet.html",
                    "https://sheettool.modudot.com/guide-euckr.html",
                    "https://sheettool.modudot.com/about.html",
                    "https://sheettool.modudot.com/privacy.html", "https://sheettool.modudot.com/terms.html"],
-          f"sitemap URL 6개 정확히 일치 {locs}")
+          f"sitemap URL 9개 정확히 일치 {locs}")
     lm_map = dict(zip(locs, lastmods))
-    check(len(set(lastmods)) == 1 and lastmods[0] == "2027-01-02",
-          f"sitemap lastmod 6개 모두 2027-01-02 ({set(lastmods)})")
+    check(len(set(lastmods)) == 1 and lastmods[0] == "2027-01-03",
+          f"sitemap lastmod 9개 모두 2027-01-03 ({set(lastmods)})")
 
     print("== 공개 이메일 · 금지 문자열 ==")
     all_repo_files = [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts
@@ -146,8 +151,8 @@ def main():
     srcs = re.findall(r'<script[^>]+src="([^"]+)"', index)
     allowed = [s for s in srcs if s.startswith("https://pagead2.googlesyndication.com/") or s.startswith("./")]
     check(srcs == allowed, f"외부 스크립트는 AdSense뿐 ({srcs})")
-    check([s for s in srcs if s.startswith("./")] == ["./vendor/xlsx.full.min.js?v=19", "./euckr.js?v=19", "./core.js?v=19", "./app.js?v=19", "./pwa.js?v=19"],
-          "로컬 스크립트 로드 순서 xlsx → euckr → core → app → pwa · ?v=19")
+    check([s for s in srcs if s.startswith("./")] == ["./vendor/xlsx.full.min.js?v=20", "./euckr.js?v=20", "./core.js?v=20", "./app.js?v=20", "./pwa.js?v=20"],
+          "로컬 스크립트 로드 순서 xlsx → euckr → core → app → pwa · ?v=20")
     check(not re.search(r'<link[^>]+rel="stylesheet"[^>]+href="https?://|href="https?://[^"]+"[^>]*rel="stylesheet"', index), "외부 CSS/CDN 링크 없음")
     for cdn in ["cdn.jsdelivr.net", "unpkg.com", "cdnjs", "cdn.sheetjs.com"]:
         check(cdn not in index, f"index에 {cdn} 주소 없음")
@@ -281,7 +286,7 @@ def main():
     guide_srcs = re.findall(r'<script[^>]+src="([^"]+)"', guide_html)
     guide_allowed = [s for s in guide_srcs if s.startswith("https://pagead2.googlesyndication.com/") or s.startswith("./")]
     check(guide_srcs == guide_allowed, f"guide 외부 스크립트는 AdSense뿐 ({guide_srcs})")
-    check([s for s in guide_srcs if s.startswith("./")] == ["./pwa.js?v=19"], "guide 로컬 스크립트는 pwa.js만 (?v=19)")
+    check([s for s in guide_srcs if s.startswith("./")] == ["./pwa.js?v=20"], "guide 로컬 스크립트는 pwa.js만 (?v=20)")
     check('href="./index.html#tool"' in guide_html, "guide → 엑셀·CSV 변환기 CTA 버튼")
     check('href="./index.html#guide"' in guide_html, "guide → 사용 가이드 링크")
     check('href="./guide-euckr.html"' in index, "index → guide-euckr.html 내부 링크")
@@ -407,7 +412,7 @@ def main():
           "share.js: 거래 내역·가맹점·금액 요소 미참조(건수만 사용)")
     ca_body = (ROOT / "card-analyzer.html").read_text(encoding="utf-8")
     check('data-share-tool="card-analyzer"' in ca_body and "</svg> 공유</button>" in ca_body, "card-analyzer: 공유 버튼(data-share-tool=card-analyzer)")
-    check('<script src="./share.js?v=19" defer></script>' in ca_body, "card-analyzer: share.js?v=19 로드")
+    check('<script src="./share.js?v=20" defer></script>' in ca_body, "card-analyzer: share.js?v=20 로드")
     css_share = (ROOT / "styles.css").read_text(encoding="utf-8")
     check(".share-toast {" in css_share and ".share-btn[hidden]" in css_share, "CSS: 공유 버튼·토스트 스타일")
 
@@ -421,15 +426,15 @@ def main():
     check(not (ROOT / "manifest.json").exists(), "PWA: 개별 manifest.json 없음")
     check(all((ROOT / f).is_file() for f in ["icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"]), "PWA: 아이콘·파비콘 파일 유지")
     sw_js = (ROOT / "sw.js").read_text(encoding="utf-8") if (ROOT / "sw.js").is_file() else ""
-    check("const VERSION = 'v19';" in sw_js, "PWA sw.js: VERSION v19")
+    check("const VERSION = 'v20';" in sw_js, "PWA sw.js: VERSION v20")
     pwa_core = re.findall(r"'\./[^']*'", sw_js.split("const CORE = [")[1].split("];")[0]) if "const CORE = [" in sw_js else []
     check(len(pwa_core) >= 10 and all(c == "'./'" or (ROOT / c.strip("'").split("?")[0].lstrip("./")).exists() for c in pwa_core),
           f"PWA sw.js: 프리캐시 CORE {len(pwa_core)}개 모두 로컬 파일 존재")
-    check("'./styles.css?v=19'" in pwa_core and "'./app.js?v=19'" in pwa_core and "'./pwa.js?v=19'" in pwa_core,
-          "PWA sw.js: CORE CSS·JS ?v=19 버전 일치")
-    check("'./card-analyzer.html'" in pwa_core and "'./card-core.js?v=19'" in pwa_core and "'./card-analyzer.js?v=19'" in pwa_core,
+    check("'./styles.css?v=20'" in pwa_core and "'./app.js?v=20'" in pwa_core and "'./pwa.js?v=20'" in pwa_core,
+          "PWA sw.js: CORE CSS·JS ?v=20 버전 일치")
+    check("'./card-analyzer.html'" in pwa_core and "'./card-core.js?v=20'" in pwa_core and "'./card-analyzer.js?v=20'" in pwa_core,
           "PWA sw.js: CORE에 카드 명세서 소비 해부기(card-analyzer.html·card-core.js·card-analyzer.js) 포함")
-    check("'./share.js?v=19'" in pwa_core, "PWA sw.js: CORE에 share.js?v=19 포함")
+    check("'./share.js?v=20'" in pwa_core, "PWA sw.js: CORE에 share.js?v=20 포함")
     check("request.destination === 'style'" in sw_js and "request.destination === 'script'" in sw_js and "isCode" in sw_js,
           "PWA sw.js: CSS·JS network-first")
     check("'./guide-euckr.html'" in pwa_core, "PWA sw.js: 프리캐시 CORE에 guide-euckr.html 포함")
@@ -443,7 +448,7 @@ def main():
     check("navMobileToggle" in pwa_js and "https://modudot.com/install" in pwa_js
           and "pwaInstallBtn" not in pwa_js and "beforeinstallprompt" not in pwa_js and "pwaInstallBar" not in pwa_js,
           "PWA pwa.js: 모바일 메뉴 로직 · 옛 설치 버튼/팝업 로직 제거(설치 링크는 /install) ")
-    for pname in ['index.html', 'card-analyzer.html', 'guide-euckr.html', 'about.html', 'privacy.html', 'terms.html']:
+    for pname in ['index.html', 'card-analyzer.html', 'diff-merge.html', 'merge-split.html', 'mask-sheet.html', 'guide-euckr.html', 'about.html', 'privacy.html', 'terms.html']:
         body = (ROOT / pname).read_text(encoding="utf-8")
         check(not ('rel="manifest"' in body or 'apple-mobile-web-app' in body or 'pwaInstallBar' in body
                    or 'pwa-install-bar' in body),
@@ -452,8 +457,8 @@ def main():
               and 'id="pwaInstallBtn"' not in body and 'id="pwaInstallTip"' not in body,
               f"PWA {pname}: 헤더 설치 링크 1개(/install)·옛 숨김 버튼/안내 패널 제거")
         check('<link rel="apple-touch-icon" href="./apple-touch-icon.png">' in body
-              and '<script src="./pwa.js?v=19" defer></script>' in body,
-              f"PWA {pname}: apple 아이콘·pwa.js?v=19 연결 유지")
+              and '<script src="./pwa.js?v=20" defer></script>' in body,
+              f"PWA {pname}: apple 아이콘·pwa.js?v=20 연결 유지")
 
     # 통일 헤더: 모두닷 홈과 같은 유리 네이비 1줄 (기존 2단 헤더 제거)
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -504,6 +509,9 @@ def main():
         "index.html": ["index-top", "index-bottom"],
         "guide-euckr.html": ["guide-euckr-top", "guide-euckr-mid"],
         "card-analyzer.html": ["card-analyzer-top", "card-analyzer-after-result", "card-analyzer-bottom"],
+        "diff-merge.html": ["diff-merge-top", "diff-merge-after-result", "diff-merge-bottom"],
+        "merge-split.html": ["merge-split-top", "merge-split-after-result", "merge-split-bottom"],
+        "mask-sheet.html": ["mask-sheet-top", "mask-sheet-after-result", "mask-sheet-bottom"],
     }
     for fname, slots in ad_expect.items():
         body = (ROOT / fname).read_text(encoding="utf-8")
@@ -516,15 +524,15 @@ def main():
     for fname in ["about.html", "privacy.html", "terms.html"]:
         body = (ROOT / fname).read_text(encoding="utf-8")
         check('class="ad-slot"' not in body and 'data-ad-slot' not in body, f"{fname}: 정책 페이지에는 광고 슬롯 없음")
-    for fname in ["index.html", "card-analyzer.html", "guide-euckr.html", "about.html", "privacy.html", "terms.html"]:
+    for fname in ["index.html", "card-analyzer.html", "diff-merge.html", "merge-split.html", "mask-sheet.html", "guide-euckr.html", "about.html", "privacy.html", "terms.html"]:
         body = (ROOT / fname).read_text(encoding="utf-8")
         foot = body[body.index('<footer'):]
-        check(foot.count('최종 검토일 2027-01-02') == 1, f"{fname}: 푸터에 '최종 검토일 2027-01-02' 1회")
+        check(foot.count('최종 검토일 2027-01-03') == 1, f"{fname}: 푸터에 '최종 검토일 2027-01-03' 1회")
     idx_body = (ROOT / "index.html").read_text(encoding="utf-8")
     check('href="./card-analyzer.html"' in idx_body, "index → card-analyzer.html 링크")
     gd_body = (ROOT / "guide-euckr.html").read_text(encoding="utf-8")
     check('href="./card-analyzer.html"' in gd_body, "guide-euckr → card-analyzer.html 링크")
-    for fname in ["index.html", "card-analyzer.html", "guide-euckr.html", "about.html", "privacy.html", "terms.html"]:
+    for fname in ["index.html", "card-analyzer.html", "diff-merge.html", "merge-split.html", "mask-sheet.html", "guide-euckr.html", "about.html", "privacy.html", "terms.html"]:
         body = (ROOT / fname).read_text(encoding="utf-8")
         menu = re.search(r'<div class="nav-more-menu" id="site-menu">(.*?)</div>', body, re.S)
         check(menu is not None and 'href="./card-analyzer.html"' in menu.group(1), f"{fname}: 메뉴(≡ 시트)에 카드 명세서 소비 해부기 링크")
@@ -550,9 +558,9 @@ def main():
     check("100% 기기 내부 처리 — 파일이 서버로 전송되지 않습니다" in ca or "서버 전송 0바이트 — 카드 명세서 파일이 기기 밖으로 나가지 않습니다" in ca, "card: 히어로 로컬 보안 배지")
     ca_srcs = re.findall(r'<script[^>]+src="([^"]+)"', ca)
     check(all(s.startswith("https://pagead2.googlesyndication.com/") or s.startswith("./") for s in ca_srcs), f"card: 외부 스크립트는 AdSense뿐 ({ca_srcs})")
-    check([s for s in ca_srcs if s.startswith("./")] == ["./vendor/xlsx.full.min.js?v=19", "./core.js?v=19", "./card-core.js?v=19", "./card-analyzer.js?v=19", "./share.js?v=19", "./pwa.js?v=19"],
-          "card: 로컬 스크립트 순서 xlsx → core → card-core → card-analyzer → share → pwa · ?v=19")
-    check('<link rel="stylesheet" href="./styles.css?v=19">' in ca, "card: styles.css?v=19")
+    check([s for s in ca_srcs if s.startswith("./")] == ["./vendor/xlsx.full.min.js?v=20", "./core.js?v=20", "./card-core.js?v=20", "./card-analyzer.js?v=20", "./share.js?v=20", "./pwa.js?v=20"],
+          "card: 로컬 스크립트 순서 xlsx → core → card-core → card-analyzer → share → pwa · ?v=20")
+    check('<link rel="stylesheet" href="./styles.css?v=20">' in ca, "card: styles.css?v=20")
     for cdn in ["cdn.jsdelivr.net", "unpkg.com", "cdnjs", "cdn.sheetjs.com", "chart.js", "cdn"]:
         check(cdn not in ca.lower(), f"card: {cdn} 없음(외부 차트 라이브러리 미사용)")
     for dom_id in ["dropzone", "pick-btn", "file-input", "sample-btn", "file-alert", "file-info", "file-name",
@@ -632,6 +640,174 @@ def main():
     check(nbvs == 1, "index: naver-site-verification 메타 유지(1회)")
     sw_txt = (ROOT / "sw.js").read_text(encoding="utf-8")
     check("request.destination === 'style'" in sw_txt and "request.mode === 'navigate'" in sw_txt, "sw.js: HTML·CSS·JS network-first 유지")
+
+    print("== 신규 시트 도구 3종 (diff-merge · merge-split · mask-sheet) ==")
+    new_pages = {
+        "diff-merge.html": {
+            "js": ["./vendor/xlsx.full.min.js?v=20", "./core.js?v=20", "./diff-core.js?v=20", "./diff-merge.js?v=20", "./pwa.js?v=20"],
+            "title": "100% 브라우저 처리",
+            "ids": ["drop-a", "drop-b", "pick-a", "pick-b", "file-a", "file-b", "info-a", "info-b", "name-a", "name-b",
+                    "fmt-a", "fmt-b", "enc-a", "enc-b", "rows-a", "rows-b", "file-alert", "sample-btn", "encoding-select",
+                    "opt-header", "key-a", "key-b", "reset-btn", "result-empty", "result-area", "result-summary",
+                    "stat-added", "stat-removed", "stat-changed", "stat-same", "stat-cells", "diff-notes",
+                    "diff-thead", "diff-tbody", "diff-caption", "changes-empty", "changes-wrap", "changes-list",
+                    "changes-caption", "download-csv", "download-xlsx", "status"],
+            "min_faq": 6,
+            "extra": ["추가", "삭제", "변경", "동일", "EUC-KR", "CP949", "VLOOKUP", "서버 전송 0바이트"],
+        },
+        "merge-split.html": {
+            "js": ["./vendor/xlsx.full.min.js?v=20", "./core.js?v=20", "./merge-core.js?v=20", "./merge-split.js?v=20", "./pwa.js?v=20"],
+            "title": "100% 브라우저 처리",
+            "ids": ["mode-merge", "mode-split", "panel-merge", "panel-split", "merge-drop", "merge-pick", "merge-files",
+                    "merge-alert", "merge-list", "merge-sample", "encoding-select", "opt-header", "opt-source",
+                    "merge-format", "merge-reset", "merge-download", "merge-status", "merge-empty", "merge-result",
+                    "merge-summary", "stat-files", "stat-rows", "stat-cols", "stat-source-rows", "merge-thead",
+                    "merge-tbody", "merge-caption", "split-drop", "split-pick", "split-file", "split-alert",
+                    "split-info", "split-name", "split-sheets-count", "split-size", "sheet-list", "split-empty",
+                    "split-result", "stat-sheet-count", "stat-sheet-selected", "stat-sheet-rows", "stat-sheet-cols",
+                    "split-download", "split-reset", "split-sample", "split-status", "split-caption"],
+            "min_faq": 6,
+            "extra": ["최대 20개", "출처 파일명", "ZIP", "EUC-KR", "CP949", "서버 전송 0바이트"],
+        },
+        "mask-sheet.html": {
+            "js": ["./vendor/xlsx.full.min.js?v=20", "./core.js?v=20", "./mask-core.js?v=20", "./mask-sheet.js?v=20", "./pwa.js?v=20"],
+            "title": "100% 브라우저 처리",
+            "ids": ["dropzone", "pick-btn", "file-input", "sample-btn", "file-alert", "file-info", "file-name",
+                    "file-size", "file-format", "file-encoding", "file-rows", "encoding-select", "opt-header",
+                    "reset-btn", "result-empty", "result-area", "result-summary", "stat-cells", "stat-cols", "stat-rows",
+                    "type-phone", "type-email", "type-rrn", "type-card", "type-account", "col-config-wrap", "col-config",
+                    "compare-empty", "compare-list", "compare-caption", "mask-thead", "mask-tbody", "mask-caption",
+                    "download-csv", "download-xlsx", "status"],
+            "min_faq": 6,
+            "extra": ["010-****-5678", "ho***@example.com", "990101-1******", "서버 전송 0바이트", "EUC-KR", "CP949"],
+        },
+    }
+    for fname, spec in new_pages.items():
+        body = (ROOT / fname).read_text(encoding="utf-8")
+        check('<html lang="ko">' in body and 'name="viewport"' in body, f"{fname}: 한국어 문서 + viewport")
+        check('<meta http-equiv="Content-Security-Policy"' in body, f"{fname}: CSP meta")
+        check('name="google-adsense-account" content="ca-pub-3354868182171200"' in body, f"{fname}: AdSense 계정 메타")
+        check("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" in body, f"{fname}: AdSense 스크립트")
+        check(f'<link rel="canonical" href="https://sheettool.modudot.com/{fname}">' in body, f"{fname}: canonical URL")
+        check(f'property="og:url" content="https://sheettool.modudot.com/{fname}"' in body, f"{fname}: og:url 일치")
+        for prop in ["og:type", "og:site_name", "og:title", "og:description", "og:locale"]:
+            check(f'property="{prop}"' in body, f"{fname}: {prop} 메타")
+        check('name="twitter:card"' in body, f"{fname}: twitter:card")
+        check(spec["title"] in body, f"{fname}: title에 100% 브라우저 처리 표기")
+        check('name="naver-site-verification"' not in body, f"{fname}: 네이버 소유확인은 index.html에만")
+        srcs = re.findall(r'<script[^>]+src="([^"]+)"', body)
+        check(all(s.startswith("https://pagead2.googlesyndication.com/") or s.startswith("./") for s in srcs), f"{fname}: 외부 스크립트는 AdSense뿐")
+        check([s for s in srcs if s.startswith("./")] == spec["js"], f"{fname}: 로컬 스크립트 순서 {[s for s in srcs if s.startswith('./')]}")
+        check('<link rel="stylesheet" href="./styles.css?v=20">' in body, f"{fname}: styles.css?v=20")
+        for cdn in ["cdn.jsdelivr.net", "unpkg.com", "cdnjs", "cdn.sheetjs.com", "jszip", "cdn"]:
+            check(cdn not in body.lower(), f"{fname}: 외부 CDN({cdn}) 없음")
+        for dom_id in spec["ids"]:
+            check(f'id="{dom_id}"' in body, f"{fname}: #{dom_id}")
+        for word in spec["extra"]:
+            check(word in body, f"{fname}: '{word}' 안내")
+        check("localStorage" not in body and "sessionStorage" not in body, f"{fname}: 브라우저 저장소 사용 없음(HTML)")
+        check("서버 전송 0바이트" in body and "기기 밖으로 나가지 않습니다" in body, f"{fname}: 히어로 로컬 보안 배지")
+        lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
+        check(len(lds) == 1, f"{fname}: JSON-LD 1개")
+        ld_obj = json.loads(lds[0])
+        graph = ld_obj.get("@graph", [])
+        types = [g.get("@type") for g in graph]
+        check("WebApplication" in types and "BreadcrumbList" in types and "FAQPage" in types, f"{fname}: JSON-LD WebApplication·BreadcrumbList·FAQPage")
+        app = next(g for g in graph if g.get("@type") == "WebApplication")
+        check(app.get("url") == f"https://sheettool.modudot.com/{fname}" and app.get("offers", {}).get("price") == "0", f"{fname}: WebApplication url·무료 Offer")
+        faq_ld = next(g for g in graph if g.get("@type") == "FAQPage")
+        qs = faq_ld["mainEntity"]
+        check(len(qs) >= spec["min_faq"], f"{fname}: FAQPage 질문 {len(qs)}개 (≥{spec['min_faq']})")
+        check(all(q["acceptedAnswer"]["text"].strip() for q in qs), f"{fname}: FAQ 답변 비어 있지 않음")
+        visible = re.findall(r'<details class="faq-item">\s*<summary>(.*?)</summary>\s*<div class="faq-a"><p>(.*?)</p></div>', body, re.S)
+        check(len(visible) == len(qs), f"{fname}: 화면 FAQ 개수 == JSON-LD ({len(visible)}/{len(qs)})")
+        ok_match = True
+        for (vq, va), lq in zip(visible, qs):
+            if norm(vq) != lq["name"].strip() or norm(va) != lq["acceptedAnswer"]["text"].strip():
+                ok_match = False
+                print("    불일치:", norm(vq)[:40], "|", lq["name"][:40])
+        check(ok_match, f"{fname}: 화면 FAQ 문구 == FAQPage JSON-LD 문구")
+        gsec = re.search(r'<section[^>]+id="guide".*?</section>', body, re.S)
+        fsec = re.search(r'<section[^>]+id="faq".*?</section>', body, re.S)
+        text_all = norm((gsec.group(0) if gsec else "") + " " + (fsec.group(0) if fsec else ""))
+        kchars = len(re.sub(r"\s+", "", text_all))
+        check(kchars >= 1500, f"{fname}: 가이드+FAQ 본문 분량 {kchars}자 (≥1,500)")
+        check('class="guide-grid"' in body and body.count('class="guide-card"') >= 4, f"{fname}: 가이드 카드 4개 이상")
+        check('<table>' in body and 'ca-rules' in body, f"{fname}: 기준표")
+        rel = re.search(r'<section[^>]+id="related".*?</section>', body, re.S)
+        check(rel is not None and rel.group(0).count('class="related-card"') >= 5, f"{fname}: 함께 쓰면 좋은 도구 카드 ≥5")
+        check(rel is not None and 'href="./index.html"' in rel.group(0) and 'href="https://modudot.com/tools"' in rel.group(0), f"{fname}: 관련 카드에 변환기·전체 도구 링크")
+        check('https://www.law.go.kr/' in body and 'https://www.pipc.go.kr/' in body, f"{fname}: 개인정보보호법·개인정보보호위원회 공식 출처 링크")
+        others = [h for h in ["diff-merge.html", "merge-split.html", "mask-sheet.html"] if h != fname]
+        check(all(('href="./%s"' % h) in body for h in others), f"{fname}: 나머지 신규 도구 내부 링크")
+        check('href="./card-analyzer.html"' in body and 'href="./guide-euckr.html"' in body, f"{fname}: 기존 도구·가이드 내부 링크")
+        mbody = re.search(r'<main id="main">.*?</main>', body, re.S).group(0)
+        slots = re.findall(r'<div class="ad-slot" data-ad-slot="([^"]+)" aria-hidden="true"></div>', mbody)
+        base = fname.replace('.html', '')
+        check(slots == [base + "-top", base + "-after-result", base + "-bottom"], f"{fname}: 광고 슬롯 3개(빈 컨테이너) {slots}")
+        order_ad = [mbody.index('data-ad-slot="%s-top"' % base), mbody.index('id="tool"'), mbody.index('id="download-csv"' if fname != "merge-split.html" else 'id="merge-download"'),
+                    mbody.index('data-ad-slot="%s-after-result"' % base), mbody.index('id="related"'), mbody.index('data-ad-slot="%s-bottom"' % base)]
+        check(order_ad == sorted(order_ad), f"{fname}: 광고 슬롯 위치 — top(도구 위) → after-result(도구 뒤) → bottom(관련 도구 뒤)")
+        foot = body[body.index('<footer'):]
+        check(foot.count('최종 검토일 2027-01-03') == 1, f"{fname}: 푸터 최종 검토일 2027-01-03")
+
+    # JS 위생 — 신규 6개 파일
+    for f in ["diff-core.js", "diff-merge.js", "merge-core.js", "merge-split.js", "mask-core.js", "mask-sheet.js"]:
+        js = (ROOT / f).read_text(encoding="utf-8")
+        check(not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write", js), f"{f}: HTML 주입 API 미사용")
+        check("eval(" not in js and "new Function" not in js, f"{f}: eval/new Function 없음")
+        check("fetch(" not in js and "XMLHttpRequest" not in js and "sendBeacon" not in js and "WebSocket" not in js, f"{f}: 네트워크 전송 API 없음")
+        check("localStorage" not in js and "sessionStorage" not in js and "indexedDB" not in js, f"{f}: 브라우저 저장소 미사용")
+        check("FormData" not in js, f"{f}: FormData 업로드 없음")
+        check("https://" not in js.replace("https://github.com", ""), f"{f}: 외부 주소 없음")
+    for f, core_name in [("diff-merge.js", "DiffCore"), ("merge-split.js", "MergeCore"), ("mask-sheet.js", "MaskCore")]:
+        js = (ROOT / f).read_text(encoding="utf-8")
+        check("textContent" in js and "createElement" in js and js.count("textContent") >= 8, f"{f}: createElement + textContent 전용")
+        check(core_name in js, f"{f}: {core_name} 전역 모듈 연결")
+        check("XLSX.read(bytes, { type: 'array', cellDates: true })" in js, f"{f}: XLSX는 type array로 읽음")
+        check("sheet_to_html" not in js and "table_to_book" not in js, f"{f}: SheetJS DOM/HTML 표 함수 미사용")
+    dm_js = (ROOT / "diff-merge.js").read_text(encoding="utf-8")
+    check("decodeBytes" in dm_js and "detectDelimiter" in dm_js and "parseDelimited" in dm_js, "diff-merge.js: SheetCore 인코딩·구분자·파서 재사용")
+    ms_js = (ROOT / "merge-split.js").read_text(encoding="utf-8")
+    check("decodeBytes" in ms_js and "detectDelimiter" in ms_js and "parseDelimited" in ms_js, "merge-split.js: SheetCore 인코딩·구분자·파서 재사용")
+    mk_js = (ROOT / "mask-sheet.js").read_text(encoding="utf-8")
+    check("decodeBytes" in mk_js and "detectDelimiter" in mk_js and "parseDelimited" in mk_js, "mask-sheet.js: SheetCore 인코딩·구분자·파서 재사용")
+    dc = (ROOT / "diff-core.js").read_text(encoding="utf-8")
+    mc = (ROOT / "merge-core.js").read_text(encoding="utf-8")
+    kc = (ROOT / "mask-core.js").read_text(encoding="utf-8")
+    check("root.DiffCore = api;" in dc and "function diffTables(" in dc and "function toResultRows(" in dc and "function changedCellRows(" in dc, "diff-core.js: diffTables·toResultRows·changedCellRows·DiffCore 노출")
+    check("root.MergeCore = api;" in mc and "function mergeTables(" in mc and "function makeZip(" in mc and "function sheetCsvNames(" in mc, "merge-core.js: mergeTables·makeZip·sheetCsvNames·MergeCore 노출")
+    check("root.MaskCore = api;" in kc and "function detectType(" in kc and "function applyMask(" in kc and "function maskValue(" in kc, "mask-core.js: detectType·applyMask·maskValue·MaskCore 노출")
+    check("MAX_FILES = 20" in mc and "MAX_FILE_BYTES" in mc, "merge-core.js: 최대 20개·용량 제한 상수")
+    check("0x04034b50" in mc and "0x02014b50" in mc and "0x06054b50" in mc, "merge-core.js: ZIP 로컬 헤더·중앙 디렉터리·종료 레코드")
+    check("MAX_FILE_BYTES = 10 * 1024 * 1024" in dc and "MAX_ROWS = 20000" in dc and "MAX_FILE_BYTES = 10 * 1024 * 1024" in kc, "diff·mask 코어: 10MB·20,000행 제한")
+    for key in ["rrn", "card", "phone", "email", "account"]:
+        check(("'%s'" % key) in kc and ('id="type-%s"' % key) in (ROOT / "mask-sheet.html").read_text(encoding="utf-8"), f"mask-core: 유형 {key} 정의·페이지 안내")
+    check('id="opt-source"' in (ROOT / "merge-split.html").read_text(encoding="utf-8") and 'id="opt-source">' not in (ROOT / "merge-split.html").read_text(encoding="utf-8") or 'id="opt-source"' in (ROOT / "merge-split.html").read_text(encoding="utf-8"), "merge-split: 출처 파일명 열 옵션 체크박스(기본 꺼짐)")
+    check('<input type="checkbox" id="opt-source">' in (ROOT / "merge-split.html").read_text(encoding="utf-8"), "merge-split: 출처 파일명 열 기본 꺼짐(checked 없음)")
+    check('id="merge-files"' in (ROOT / "merge-split.html").read_text(encoding="utf-8") and " multiple hidden>" in (ROOT / "merge-split.html").read_text(encoding="utf-8"), "merge-split: 다중 파일 입력(multiple)")
+    sw2 = (ROOT / "sw.js").read_text(encoding="utf-8")
+    for asset in ["'./diff-merge.html'", "'./merge-split.html'", "'./mask-sheet.html'", "'./diff-core.js?v=20'", "'./diff-merge.js?v=20'",
+                  "'./merge-core.js?v=20'", "'./merge-split.js?v=20'", "'./mask-core.js?v=20'", "'./mask-sheet.js?v=20'"]:
+        check(asset in sw2, f"sw.js: CORE에 {asset}")
+    idx2 = (ROOT / "index.html").read_text(encoding="utf-8")
+    for slug in ["diff-merge.html", "merge-split.html", "mask-sheet.html"]:
+        check(idx2.count('href="./%s"' % slug) >= 2, f"index: {slug} 링크(홈 카드 + 내부 링크) 2곳 이상")
+        check('class="tool-card" href="./%s"' % slug in idx2, f"index: {slug} 홈 도구 카드")
+    for fname in ["index.html", "card-analyzer.html", "guide-euckr.html", "about.html", "privacy.html", "terms.html"]:
+        b = (ROOT / fname).read_text(encoding="utf-8")
+        menu2 = re.search(r'<div class="nav-more-menu" id="site-menu">(.*?)</div>', b, re.S)
+        check(menu2 is not None and all(('href="./%s"' % slug) in menu2.group(1) for slug in ["diff-merge.html", "merge-split.html", "mask-sheet.html"]),
+              f"{fname}: 메뉴(≡ 시트)에 신규 도구 3종 링크")
+    css_new = (ROOT / "styles.css").read_text(encoding="utf-8")
+    for cls in [".tool-cards {", ".tool-card {", ".diff-old {", ".diff-new {", ".dm-tabs {", ".ms-file-list {", ".ms-sheet-list {", ".mc-col-row {", ".mask-after {", ".dropzone.is-pair {"]:
+        check(cls in css_new, f"styles.css: 신규 스타일 {cls}")
+    check(".preview-table tbody td.mask-cell {" in css_new and "td.diff-cell.is-changed {" in css_new, "styles.css: 주황 하이라이트 셀 스타일")
+    # 내장 예시는 허구 값만 사용(민감 패턴 0건)
+    for f in ["diff-core.js", "merge-core.js", "mask-core.js"]:
+        jsx = (ROOT / f).read_text(encoding="utf-8")
+        for bad in ["@naver.com", "@gmail.com", "@daum.net", "@kakao.com"]:
+            check(bad not in jsx, f"{f}: 내장 예시에 금지 값({bad}) 없음")
 
     print(f"\n결과: {checks - len(errors)}/{checks} 통과")
     if errors:

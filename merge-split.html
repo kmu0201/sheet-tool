@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>엑셀·CSV 여러 파일 합치기 &amp; 다중 시트 분리 ZIP — 헤더 자동 맞춤 (100% 브라우저 처리) | 모두닷</title>
+<meta name="description" content="여러 엑셀·CSV 파일(최대 20개)을 헤더 자동 맞춤과 출처 파일명 열 옵션으로 하나로 합쳐 CSV·XLSX로 저장하고, 시트가 여러 개인 XLSX는 시트별 CSV 묶음 ZIP으로 나눠 드립니다. EUC-KR(CP949) 자동 감지, 파일은 서버로 전송되지 않고 브라우저에서만 처리합니다.">
+<meta name="keywords" content="엑셀 파일 합치기, CSV 합치기, 여러 파일 병합, 시트 분리, 시트별 CSV, 엑셀 ZIP, xlsx 시트 나누기, 헤더 맞춤 병합, 여러 엑셀 하나로, CSV ZIP 묶음, 엑셀 시트 추출">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<meta name="author" content="모두닷">
+<link rel="canonical" href="https://sheettool.modudot.com/merge-split.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="엑셀·CSV 여러 파일 합치기 &amp; 다중 시트 분리 ZIP — 헤더 자동 맞춤 (100% 브라우저 처리) | 모두닷">
+<meta property="og:description" content="여러 엑셀·CSV 파일을 헤더 자동 맞춤으로 하나로 합치고, 다중 시트 XLSX는 시트별 CSV 묶음 ZIP으로 나눕니다. 파일은 기기 안에서만 처리합니다.">
+<meta property="og:url" content="https://sheettool.modudot.com/merge-split.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="엑셀·CSV 여러 파일 합치기 &amp; 다중 시트 분리 ZIP — 헤더 자동 맞춤 (100% 브라우저 처리) | 모두닷">
+<meta name="twitter:description" content="여러 엑셀·CSV 파일을 헤더 자동 맞춤으로 하나로 합치고, 다중 시트 XLSX는 시트별 CSV 묶음 ZIP으로 나눕니다. 파일은 기기 안에서만 처리합니다.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=20">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-3354868182171200">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://sheettool.modudot.com/merge-split.html#app",
+      "name": "여러 파일 합치기 · 시트 분리 → ZIP — 엑셀·CSV 병합",
+      "url": "https://sheettool.modudot.com/merge-split.html",
+      "description": "여러 엑셀·CSV 파일(최대 20개)을 헤더 자동 맞춤으로 하나로 합쳐 CSV·XLSX로 저장하고, 다중 시트 XLSX는 시트별 CSV 묶음 ZIP으로 나누는 무료 도구. 서버 전송 없이 브라우저 안에서만 처리합니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "browserRequirements": "JavaScript, HTML5",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "모드 ① 여러 파일 합치기 — CSV·TSV·XLSX 최대 20개(파일당 20MB, 결과 100,000행), 헤더 이름 자동 맞춤, 출처 파일명 열 옵션, 첫 행 헤더 사용 설정",
+        "모드 ① 저장 — 병합 결과 CSV(UTF-8 BOM) 또는 XLSX(텍스트 저장), 결과 미리보기 100행, 파일별 빼기",
+        "모드 ② 시트 분리 — 다중 시트 XLSX(시트 최대 50개) 업로드, 시트 체크 선택, 시트별 CSV(UTF-8 BOM) 묶음 ZIP 다운로드",
+        "ZIP — 외부 라이브러리 없이 브라우저에서 직접 생성, UTF-8 파일 이름 지원, 원본이름-시트이름.csv 규칙",
+        "인코딩 — CSV·TSV UTF-8 / EUC-KR(CP949) 자동 감지와 수동 선택",
+        "로컬 보안 — 파일과 결과를 서버로 전송·저장하지 않는 100% 브라우저 처리"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://modudot.com/#website",
+        "name": "모두닷",
+        "alternateName": [
+          "modudot",
+          "modudot.com"
+        ],
+        "url": "https://modudot.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "모두닷 엑셀·CSV 변환기",
+          "item": "https://sheettool.modudot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "여러 파일 합치기·시트 분리",
+          "item": "https://sheettool.modudot.com/merge-split.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 파일 읽기, 헤더 자동 맞춤, 병합, 시트 분리, ZIP 생성까지 모두 브라우저 안에서 처리합니다. 업로드한 파일과 결과는 서버로 전송되거나 저장되지 않으며, 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한 번에 몇 개까지 합칠 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 번에 최대 20개 파일, 파일당 20MB, 합친 결과 100,000행까지 지원합니다. 파일 수가 더 많으면 20개씩 나눠서 합친 뒤, 합쳐진 결과 파일끼리 다시 합치면 됩니다. CSV·TSV는 UTF-8과 EUC-KR(CP949)을 자동으로 감지하고 엑셀 파일은 첫 시트를 읽습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "헤더가 서로 다르거나 열 순서가 다르면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "열 이름을 기준으로 자동으로 맞춥니다. 열 순서가 달라도 이름이 같으면 같은 열로 보고, 어떤 파일에 없는 열은 빈 값으로 채웁니다. 결과 열 순서는 처음 나온 파일의 열 순서를 따르며 뒤에 나온 파일에만 있는 열은 뒤에 붙습니다. 첫 행이 열 이름이 아니면 ‘첫 행을 열 이름(헤더)으로 사용’을 꺼 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "출처 파일명 열은 어떻게 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘출처 파일명 열 추가’를 켜면 결과 첫 열에 각 행이 어느 파일에서 왔는지 파일 이름이 들어갑니다. 엑셀에서 필터나 피벗으로 파일별 합계를 낼 때 유용합니다. 기본은 꺼져 있어 결과 표가 원본 열 그대로 유지됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시트 분리 ZIP에는 무엇이 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "엑셀 통합 문서(.xlsx)를 올리면 시트마다 CSV 파일 1개(UTF-8 BOM)로 나눠 하나의 ZIP에 담습니다. 파일 이름은 ‘원본이름-시트이름.csv’ 규칙이고 이름이 겹치면 번호를 붙입니다. 목록에서 체크를 끈 시트는 ZIP에 넣지 않으며, 서식·수식·차트는 담기지 않고 값만 저장됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "XLSX로 저장하면 숫자가 텍스트가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 사번·우편번호·전화번호처럼 앞자리 0이 있는 값을 지키기 위해 XLSX에도 모든 셀을 텍스트로 저장합니다. 엑셀에서 초록색 삼각형 표시가 보일 수 있지만 값이 바뀌거나 0이 사라지지는 않습니다. 숫자 연산이 필요하면 엑셀에서 숫자로 바꾼 뒤 사용하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 파일을 올릴 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "합치기 모드에서는 .csv · .tsv · .xlsx · .xls 파일을 여러 개 고를 수 있고, 시트 분리 모드에서는 .xlsx · .xls 통합 문서 한 개를 올립니다. 시트가 너무 많은 문서(50개 초과)는 나눌 수 없습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="모두닷 앱 설치 안내"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/" aria-current="page">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guide-euckr.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <details class="nav-more">
+        <summary>메뉴 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu" id="site-menu">
+          <p class="nav-more-title">페이지</p>
+          <a href="./index.html">엑셀·CSV 변환기 홈</a>
+          <a href="./card-analyzer.html">카드 명세서 소비 해부기</a>
+          <a href="./diff-merge.html">두 표 비교(Diff)·키 병합</a>
+          <a href="./merge-split.html">여러 파일 합치기·시트 분리</a>
+          <a href="./mask-sheet.html">개인정보 자동 마스킹</a>
+          <a href="./index.html#guide">사용 가이드</a>
+          <a href="./index.html#faq">자주 묻는 질문</a>
+          <p class="nav-more-title">가이드 · 안내</p>
+          <a href="./guide-euckr.html">엑셀 CSV 한글 깨짐 해결 가이드</a>
+          <a href="https://modudot.com/about">소개</a>
+          <a href="./privacy.html">개인정보 처리방침</a>
+          <a href="./terms.html">이용약관</a>
+        </div>
+      </details>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">모두닷 엑셀·CSV 변환기 · 여러 파일 합치기·시트 분리</span>
+    <div class="trust-badge" role="note"><svg class="tb-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> 서버 전송 0바이트 — 올린 파일이 기기 밖으로 나가지 않습니다</div>
+    <h1>여러 파일은 하나로 합치고<br class="br-wide"> 시트는 CSV 묶음 ZIP으로</h1>
+    <p class="lead">월별로 흩어진 엑셀·CSV 파일은 헤더를 자동으로 맞춰 하나의 표로 합치고, 시트가 여러 개인 엑셀 통합 문서는 시트마다 CSV 1개로 나눠 ZIP 하나로 받습니다. 최대 20개 파일, EUC-KR(CP949) 자동 감지, 파일은 이 기기 안에서만 처리합니다.</p>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap"><div class="ad-slot" data-ad-slot="merge-split-top" aria-hidden="true"></div></div>
+
+  <section class="section tool-section" id="tool" aria-labelledby="tool-title">
+    <div class="wrap">
+      <div class="sel-head">
+        <div>
+          <h2 id="tool-title">여러 파일 합치기 · 시트 분리 → ZIP</h2>
+          <p>월별로 나뉜 표는 하나로 합치고, 시트가 여러 개인 엑셀은 시트마다 CSV로 나눠 ZIP 하나로 받으세요. 두 가지 모드 모두 브라우저 안에서만 처리합니다.</p>
+        </div>
+        <span class="local-chip">서버 전송 0바이트 · 100% 로컬 처리</span>
+      </div>
+
+      <div class="dm-tabs ms-mode-tabs" role="tablist" aria-label="작업 모드">
+        <button type="button" class="dm-tab ms-mode-tab is-active" id="mode-merge" role="tab" aria-selected="true" aria-controls="panel-merge">① 여러 파일 하나로 합치기</button>
+        <button type="button" class="dm-tab ms-mode-tab" id="mode-split" role="tab" aria-selected="false" aria-controls="panel-split">② 다중 시트 → CSV 묶음 ZIP</button>
+      </div>
+
+      <div class="ms-pane" id="panel-merge" role="tabpanel" aria-labelledby="mode-merge">
+        <h3 class="ms-section-title" id="merge-title" style="margin-top:16px">여러 파일 하나로 합치기</h3>
+        <p class="ms-desc">최대 20개의 .csv · .tsv · .xlsx 파일을 헤더 이름 기준으로 자동 정렬해 하나의 표로 합칩니다. 열 순서가 다르거나 일부 열이 빠진 파일도 이름에 맞춰 채워 넣습니다.</p>
+        <div id="merge-drop" class="dropzone" tabindex="0" role="button" aria-label="합칠 파일 추가 — 클릭하거나 여러 파일을 끌어다 놓으세요">
+          <div class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5a2 2 0 0 1 2-2h4l2 2.2h6a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg></div>
+          <strong>합칠 파일을 여기로 끌어다 놓거나 클릭해서 선택하세요 (여러 개 선택 가능)</strong>
+          <span>.csv · .tsv · .xlsx · 최대 20개 · 파일당 20MB · 인코딩 자동 감지(UTF-8 / EUC-KR·CP949)</span>
+          <button type="button" class="btn primary" id="merge-pick">파일 선택</button>
+          <span class="dropzone-note">파일은 기기 밖으로 나가지 않습니다.</span>
+          <input type="file" id="merge-files" accept=".csv,.tsv,.xlsx,.xls,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple hidden>
+        </div>
+
+        <div class="ca-sample-bar">
+          <button type="button" class="btn" id="merge-sample">예시 파일 3개로 체험</button>
+          <span class="ca-sample-note">열 순서가 서로 다른 가상의 3개월치 지출 목록으로 헤더 자동 맞춤과 출처 파일명 열을 먼저 볼 수 있습니다.</span>
+        </div>
+
+        <div id="merge-alert" class="alert" role="alert" hidden></div>
+        <ul id="merge-list" class="ms-file-list" aria-label="합칠 파일 목록" hidden></ul>
+
+        <div class="workspace">
+          <section class="panel results-panel" aria-labelledby="merge-result-title">
+            <div class="results-head">
+              <div>
+                <h2 id="merge-result-title">병합 결과 미리보기</h2>
+                <p id="merge-summary" class="summary-text" aria-live="polite">아직 합칠 파일이 없습니다.</p>
+              </div>
+            </div>
+
+            <div id="merge-empty" class="empty-state">
+              <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5a2 2 0 0 1 2-2h4l2 2.2h6a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8.5 13h7"/></svg></div>
+              <strong>아직 합칠 파일이 없습니다</strong>
+              <p>위 영역에 합칠 .csv · .tsv · .xlsx 파일을 여러 개 끌어다 놓거나 <strong>파일 선택</strong>을 눌러 주세요. 파일이 없다면 <strong>예시 파일 3개로 체험</strong>을 눌러 결과를 먼저 확인할 수 있습니다.</p>
+            </div>
+
+            <div id="merge-result" hidden>
+              <div class="stats-grid" aria-label="병합 요약">
+                <div class="stat-card is-accent">
+                  <span class="stat-label">결과 행</span>
+                  <span class="stat-value" id="stat-rows">0</span>
+                  <span class="stat-sub">헤더 제외</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">파일 수</span>
+                  <span class="stat-value" id="stat-files">0</span>
+                  <span class="stat-sub">최대 20개</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">열 수</span>
+                  <span class="stat-value" id="stat-cols">0</span>
+                  <span class="stat-sub">헤더 이름 합집합</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">원본 데이터 행</span>
+                  <span class="stat-value" id="stat-source-rows">0</span>
+                  <span class="stat-sub">합치기 전 합계</span>
+                </div>
+              </div>
+
+              <p class="ca-security" role="note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span>서버 전송 0바이트 — 올린 파일과 합친 결과는 이 기기 안에서만 처리되며 서버에 저장·전송되지 않습니다.</span></p>
+
+              <h3 class="ca-section-title" id="merge-table-title">병합 결과 표</h3>
+              <div class="preview-wrap" tabindex="0" role="region" aria-labelledby="merge-table-title">
+                <table class="preview-table" id="merge-table">
+                  <thead id="merge-thead"></thead>
+                  <tbody id="merge-tbody"></tbody>
+                </table>
+              </div>
+              <p class="preview-caption" id="merge-caption"></p>
+
+              <div class="ca-actions">
+                <button type="button" class="btn primary" id="merge-download" disabled>⬇ 병합 결과 다운로드</button>
+              </div>
+              <p id="merge-status" class="sr-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </section>
+
+          <aside class="panel settings-panel" aria-labelledby="merge-settings-title">
+            <details class="settings-fold" id="merge-settings-fold" open>
+              <summary class="settings-summary">
+                <h2 id="merge-settings-title">병합 설정</h2>
+              </summary>
+              <div class="settings-body">
+                <div class="field-group">
+                  <label for="encoding-select">CSV 인코딩</label>
+                  <select id="encoding-select">
+                    <option value="auto" selected>자동 감지 (UTF-8 / EUC-KR·CP949)</option>
+                    <option value="utf-8">UTF-8</option>
+                    <option value="euc-kr">EUC-KR(CP949)</option>
+                  </select>
+                  <p class="field-hint">한국에서 만든 CSV는 EUC-KR(CP949)인 경우가 많아 자동으로 판별합니다. 엑셀(.xlsx)에는 적용되지 않습니다.</p>
+                </div>
+
+                <label class="check-line is-plain" for="opt-header">
+                  <input type="checkbox" id="opt-header" checked>
+                  <span class="check-text"><strong>첫 행을 열 이름(헤더)으로 사용</strong><small>끄면 모든 행을 데이터로 보고 열 위치(열 1, 열 2…)로 맞춥니다.</small></span>
+                </label>
+                <label class="check-line is-plain" for="opt-source">
+                  <input type="checkbox" id="opt-source">
+                  <span class="check-text"><strong>출처 파일명 열 추가</strong><small>첫 열에 각 행이 어느 파일에서 왔는지 파일 이름을 넣습니다.</small></span>
+                </label>
+
+                <hr class="panel-divider">
+                <div class="field-group">
+                  <label for="merge-format">저장 형식</label>
+                  <select id="merge-format">
+                    <option value="csv" selected>CSV (UTF-8 BOM · 엑셀 한글 호환)</option>
+                    <option value="xlsx">XLSX (엑셀 통합 문서)</option>
+                  </select>
+                  <p class="field-hint">XLSX는 셀 값을 텍스트로 저장해 앞자리 0을 보존합니다.</p>
+                </div>
+
+                <button type="button" class="btn ghost block" id="merge-reset">초기화</button>
+              </div>
+            </details>
+          </aside>
+        </div>
+      </div>
+
+      <div class="ms-pane" id="panel-split" role="tabpanel" aria-labelledby="mode-split" hidden>
+        <h3 class="ms-section-title" style="margin-top:16px">다중 시트 XLSX → 시트별 CSV 묶음 ZIP</h3>
+        <p class="ms-desc">시트가 여러 개인 엑셀 통합 문서(.xlsx)를 올리면 시트마다 CSV 파일 1개로 나눠 하나의 ZIP으로 묶어 드립니다. 시트 이름은 파일 이름에 그대로 들어갑니다(예: 매출-1월.csv).</p>
+        <div id="split-drop" class="dropzone" tabindex="0" role="button" aria-label="시트를 나눌 엑셀 파일 추가 — 클릭하거나 파일을 끌어다 놓으세요">
+          <div class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M9.5 9.5V20"/></svg></div>
+          <strong>나눌 엑셀 통합 문서(.xlsx)를 여기로 끌어다 놓거나 클릭해서 선택하세요</strong>
+          <span>.xlsx · .xls · 최대 20MB · 시트 최대 50개</span>
+          <button type="button" class="btn primary" id="split-pick">시트 파일 선택</button>
+          <span class="dropzone-note">파일은 기기 밖으로 나가지 않습니다.</span>
+          <input type="file" id="split-file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+        </div>
+
+        <div class="ca-sample-bar">
+          <button type="button" class="btn" id="split-sample">예시 3시트 통합 문서로 체험</button>
+          <span class="ca-sample-note">가상의 1월·2월·3월 시트 3개가 든 예시 통합 문서를 바로 불러옵니다.</span>
+        </div>
+
+        <div id="split-alert" class="alert" role="alert" hidden></div>
+        <div id="split-info" class="file-info" aria-live="polite" hidden>
+          <span class="file-info-name" id="split-name"></span>
+          <span class="badge ok" id="split-sheets-count"></span>
+          <span class="badge" id="split-size"></span>
+        </div>
+        <ul id="sheet-list" class="ms-sheet-list" aria-label="내보낼 시트 선택" hidden></ul>
+
+        <div class="workspace">
+          <section class="panel results-panel" aria-labelledby="split-result-title">
+            <div class="results-head">
+              <div>
+                <h2 id="split-result-title">시트 분리 결과</h2>
+                <p class="summary-text" aria-live="polite">시트마다 CSV 1개로 나눠 ZIP 하나로 묶어 드립니다.</p>
+              </div>
+            </div>
+
+            <div id="split-empty" class="empty-state">
+              <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M9.5 9.5V20"/></svg></div>
+              <strong>아직 불러온 통합 문서가 없습니다</strong>
+              <p>시트가 여러 개인 .xlsx 파일을 위 영역에 끌어다 놓거나 <strong>시트 파일 선택</strong>을 눌러 주세요. 파일이 없다면 <strong>예시 3시트 통합 문서로 체험</strong>으로 먼저 확인할 수 있습니다.</p>
+            </div>
+
+            <div id="split-result" hidden>
+              <div class="stats-grid" aria-label="시트 요약">
+                <div class="stat-card is-accent">
+                  <span class="stat-label">내보낼 시트</span>
+                  <span class="stat-value" id="stat-sheet-selected">0</span>
+                  <span class="stat-sub">CSV 파일 수</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">시트 수</span>
+                  <span class="stat-value" id="stat-sheet-count">0</span>
+                  <span class="stat-sub">통합 문서 전체</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">내보낼 데이터 행</span>
+                  <span class="stat-value" id="stat-sheet-rows">0</span>
+                  <span class="stat-sub">선택 시트 합계</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">최대 열 수</span>
+                  <span class="stat-value" id="stat-sheet-cols">0</span>
+                  <span class="stat-sub">선택 시트 기준</span>
+                </div>
+              </div>
+
+              <p class="ca-security" role="note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span>서버 전송 0바이트 — 통합 문서와 시트 내용은 이 기기 안에서만 처리되며 서버에 저장·전송되지 않습니다.</span></p>
+
+              <h3 class="ca-section-title" id="split-caption-title">ZIP에 들어갈 CSV 파일</h3>
+              <p class="preview-caption" id="split-caption"></p>
+
+              <div class="ca-actions">
+                <button type="button" class="btn primary" id="split-download" disabled>⬇ 시트별 CSV 묶음 ZIP 다운로드</button>
+                <button type="button" class="btn ghost" id="split-reset">초기화</button>
+              </div>
+              <p id="split-status" class="sr-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </section>
+
+          <aside class="panel settings-panel" aria-labelledby="split-settings-title">
+            <details class="settings-fold" id="split-settings-fold" open>
+              <summary class="settings-summary">
+                <h2 id="split-settings-title">분리 안내</h2>
+              </summary>
+              <div class="settings-body">
+                <ul class="ms-guide-list">
+                  <li>시트마다 <strong>CSV 1개(UTF-8 BOM)</strong>로 저장해 ZIP에 담습니다.</li>
+                  <li>파일 이름은 <strong>원본이름-시트이름.csv</strong> 규칙이며 겹치면 번호를 붙입니다.</li>
+                  <li>시트 순서와 이름은 엑셀에 들어 있는 순서 그대로입니다.</li>
+                  <li>목록에서 체크를 끈 시트는 ZIP에 넣지 않습니다.</li>
+                  <li>엑셀 안의 서식·수식·차트는 CSV에 담기지 않고 <strong>값</strong>만 저장됩니다.</li>
+                </ul>
+              </div>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ad-slot" data-ad-slot="merge-split-after-result" aria-hidden="true"></div></div>
+
+  <section class="section content-section" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="guide-title">합치기·시트 분리 사용 방법</h2>
+        <p>월별 파일은 하나로, 다중 시트 엑셀은 CSV 묶음 ZIP으로</p>
+      </div>
+      <p class="guide-intro">1월·2월·3월 파일을 하나로 합칠 때마다 복사·붙여넣기로 열을 맞추고 있나요? 이 도구는 여러 엑셀·CSV 파일을 <strong>헤더 이름 기준으로 자동 정렬</strong>해 하나의 표로 합치고, 반대로 시트가 여러 개인 엑셀 통합 문서는 <strong>시트마다 CSV 1개</strong>로 나눠 ZIP 하나로 묶어 드립니다. 두 모드 모두 파일을 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">1</span>여러 파일 합치기와 헤더 자동 맞춤</h3>
+          <p>모드 ①에서 합칠 파일을 한 번에 여러 개 고르거나 끌어다 놓습니다. <code>.csv</code>·<code>.tsv</code>·<code>.xlsx</code>·<code>.xls</code>를 최대 20개, 파일당 20MB까지 담을 수 있습니다. CSV·TSV는 <strong>UTF-8 / EUC-KR(CP949)</strong>을 자동으로 감지해 한글이 깨지지 않게 읽고, 엑셀은 각 파일의 첫 번째 시트를 사용합니다. 파일마다 코스의 헤더 이름을 비교해 <strong>열 합집합</strong>을 만들고, 열 순서가 달라도 이름이 같으면 같은 열로 모읍니다. 어떤 파일에 없는 열은 빈 값으로 채우고, 뒤에 나온 파일에만 있는 열은 표 끝에 붙입니다.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">2</span>출처 파일명 열과 인코딩 설정</h3>
+          <p><strong>출처 파일명 열 추가</strong>를 켜면 결과 첫 열에 각 행이 어느 파일에서 왔는지 파일 이름이 들어가, 엑셀에서 필터나 피벗으로 파일별 합계를 낼 때 편합니다. 기본은 꺼져 있어 원본 열 그대로 합칩니다. 글자가 깨져 보이면 설정의 <strong>CSV 인코딩</strong>에서 EUC-KR(CP949)을 직접 골라 다시 읽을 수 있고, 첫 행이 열 이름이 아니면 <strong>첫 행을 열 이름(헤더)으로 사용</strong>을 꺼서 모든 행을 데이터로 취급합니다. 목록에서 <strong>빼기</strong>를 누르면 그 파일만 빼고 바로 다시 합칩니다.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">3</span>병합 결과 저장 — CSV와 XLSX</h3>
+          <p>미리보기 표는 상위 100행까지 보여 주고, 저장 파일에는 조건을 마친 전체 행이 들어갑니다. 저장 형식은 <strong>CSV(UTF-8 BOM)</strong>와 <strong>XLSX</strong> 중에 고릅니다. CSV는 BOM을 붙여 엑셀에서 한글이 깨지지 않게 하고, XLSX는 사번·우편번호·전화번호의 앞자리 0을 지키도록 <strong>모든 셀을 텍스트로</strong> 저장합니다. 합친 결과가 100,000행을 넘으면 안내가 뜨니 파일을 나눠 합쳐 주세요. 결과 파일 이름은 형식에 따라 <code>병합결과.csv</code> 또는 <code>병합결과.xlsx</code>입니다.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">4</span>다중 시트 XLSX → 시트별 CSV 묶음 ZIP</h3>
+          <p>모드 ②에서 시트가 여러 개인 <code>.xlsx</code> 통합 문서를 올리면 시트 목록이 체크박스와 함께 나타납니다. 내보낼 시트만 체크한 뒤 <strong>시트별 CSV 묶음 ZIP 다운로드</strong>를 누르면, 시트마다 <strong>CSV 1개(UTF-8 BOM)</strong>로 나눠 <code>원본이름-시트이름.csv</code> 규칙의 이름으로 ZIP에 담습니다. 이름이 겹치면 자동으로 번호를 붙이고, 엑셀 안의 서식·수식·차트는 담기지 않고 <strong>값</strong>만 저장됩니다. ZIP은 외부 라이브러리 없이 브라우저 안에서 직접 만들며, 한글 파일 이름도 그대로 풀립니다.</p>
+        </article>
+      </div>
+
+      <div class="guide-card ca-rules-card">
+        <h3>상황별로 고르는 모드</h3>
+        <div class="table-wrap ca-rules">
+          <table>
+            <thead>
+              <tr><th>하고 싶은 일</th><th>고를 모드</th><th>결과</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>월별·지점별로 나뉜 CSV·엑셀을 하나의 표로</td><td>① 여러 파일 하나로 합치기</td><td>헤더 자동 맞춤 병합 결과 CSV·XLSX 1개</td></tr>
+              <tr><td>각 행이 어느 파일에서 왔는지 표시하고 싶다</td><td>① + 출처 파일명 열 추가</td><td>첫 열에 파일 이름이 붙은 병합 결과</td></tr>
+              <tr><td>연간 통합 문서의 시트를 월별 파일로 나누고 싶다</td><td>② 다중 시트 → CSV 묶음 ZIP</td><td>시트 수만큼 CSV가 든 ZIP 1개</td></tr>
+              <tr><td>거대한 통합 문서에서 필요한 시트만 뽑고 싶다</td><td>② + 시트 체크 선택</td><td>체크한 시트만 담긴 ZIP</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ca-rules-note">두 모드는 탭으로 오갈 수 있고, 한쪽에서 작업한 내용은 다른 탭으로 옮겨도 그대로 남습니다.</p>
+      </div>
+
+      <div class="callout">
+        <h3>파일을 서버로 보내지 않는 이유</h3>
+        <p>합치려는 표에는 거래 내역·인사 기록처럼 민감한 내용이 섞이기 쉽습니다. 이 도구는 파일 읽기·헤더 맞춤·병합·시트 분리·ZIP 생성까지 모두 브라우저 안에서 처리하며 파일 내용을 서버로 전송하거나 저장하지 않습니다. 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용하고 파일과는 무관합니다. ZIP도 서버가 아니라 이 기기에서 직접 만들기 때문에, 네트워크가 끊긴 상태에서도 예시 체험과 저장이 동작합니다. <a href="https://www.law.go.kr/법령/개인정보보호법">개인정보보호법</a> 제29조의 안전성 확보 조치 관점에서도 내려받은 파일은 받은 뒤 바로 정리하는 습관이 좋습니다.</p>
+      </div>
+
+      <div class="callout">
+        <h3>합치기 전에 확인하면 좋은 것</h3>
+        <p>파일마다 열 이름이 띄어쓰기 하나만 달라도 다른 열로 봅니다(예: <code>금액</code>과 <code>금액 </code>은 앞뒤 공백만 지우고 같은 열로 봅니다). 날짜 표기가 <code>2027-01-02</code>와 <code>2027.1.2</code>처럼 섞여 있으면 한 열에 그대로 들어가니, 정렬·집계 전에 표기를 맞춰 두면 좋습니다. 합친 결과에서 빈 칸이 많다면 열 이름이 파일마다 다른지 먼저 확인해 보세요.</p>
+      </div>
+
+      <div class="callout">
+        <h3>참고한 공식 자료</h3>
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/개인정보보호법">국가법령정보센터 — 개인정보보호법(제29조 안전조치 의무 등)</a></li>
+          <li><a href="https://www.pipc.go.kr/">개인정보보호위원회 — 개인정보 안전성 확보조치 기준 안내</a></li>
+          <li><a href="https://www.kisa.or.kr/">한국인터넷진흥원(KISA) — 개인정보 기술적·관리적 보호조치 안내</a></li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <h3>더 읽어 보기</h3>
+        <p>합치기 전에 두 파일의 차이를 먼저 확인하려면 <a href="./diff-merge.html">두 표 비교(Diff)·키 병합</a>, 합친 명단을 공유하기 전에 연락처를 가리려면 <a href="./mask-sheet.html">개인정보 자동 마스킹</a>으로 이어서 처리하세요. 한글 깨짐은 <a href="./guide-euckr.html">엑셀 CSV 한글 깨짐 해결 가이드</a>, 형식 변환은 <a href="./index.html">엑셀·CSV 변환기</a>에서 해결할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section content-section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p>파일 전송 여부, 지원 형식, 동작 기준에 대해 많이 묻는 것들</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>파일이 서버로 전송되나요?</summary>
+          <div class="faq-a"><p>아니요. 파일 읽기, 헤더 자동 맞춤, 병합, 시트 분리, ZIP 생성까지 모두 브라우저 안에서 처리합니다. 업로드한 파일과 결과는 서버로 전송되거나 저장되지 않으며, 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>한 번에 몇 개까지 합칠 수 있나요?</summary>
+          <div class="faq-a"><p>한 번에 최대 20개 파일, 파일당 20MB, 합친 결과 100,000행까지 지원합니다. 파일 수가 더 많으면 20개씩 나눠서 합친 뒤, 합쳐진 결과 파일끼리 다시 합치면 됩니다. CSV·TSV는 UTF-8과 EUC-KR(CP949)을 자동으로 감지하고 엑셀 파일은 첫 시트를 읽습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>헤더가 서로 다르거나 열 순서가 다르면 어떻게 되나요?</summary>
+          <div class="faq-a"><p>열 이름을 기준으로 자동으로 맞춥니다. 열 순서가 달라도 이름이 같으면 같은 열로 보고, 어떤 파일에 없는 열은 빈 값으로 채웁니다. 결과 열 순서는 처음 나온 파일의 열 순서를 따르며 뒤에 나온 파일에만 있는 열은 뒤에 붙습니다. 첫 행이 열 이름이 아니면 ‘첫 행을 열 이름(헤더)으로 사용’을 꺼 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>출처 파일명 열은 어떻게 쓰나요?</summary>
+          <div class="faq-a"><p>‘출처 파일명 열 추가’를 켜면 결과 첫 열에 각 행이 어느 파일에서 왔는지 파일 이름이 들어갑니다. 엑셀에서 필터나 피벗으로 파일별 합계를 낼 때 유용합니다. 기본은 꺼져 있어 결과 표가 원본 열 그대로 유지됩니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>시트 분리 ZIP에는 무엇이 들어가나요?</summary>
+          <div class="faq-a"><p>엑셀 통합 문서(.xlsx)를 올리면 시트마다 CSV 파일 1개(UTF-8 BOM)로 나눠 하나의 ZIP에 담습니다. 파일 이름은 ‘원본이름-시트이름.csv’ 규칙이고 이름이 겹치면 번호를 붙입니다. 목록에서 체크를 끈 시트는 ZIP에 넣지 않으며, 서식·수식·차트는 담기지 않고 값만 저장됩니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>XLSX로 저장하면 숫자가 텍스트가 되나요?</summary>
+          <div class="faq-a"><p>네. 사번·우편번호·전화번호처럼 앞자리 0이 있는 값을 지키기 위해 XLSX에도 모든 셀을 텍스트로 저장합니다. 엑셀에서 초록색 삼각형 표시가 보일 수 있지만 값이 바뀌거나 0이 사라지지는 않습니다. 숫자 연산이 필요하면 엑셀에서 숫자로 바꾼 뒤 사용하세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>어떤 파일을 올릴 수 있나요?</summary>
+          <div class="faq-a"><p>합치기 모드에서는 .csv · .tsv · .xlsx · .xls 파일을 여러 개 고를 수 있고, 시트 분리 모드에서는 .xlsx · .xls 통합 문서 한 개를 올립니다. 시트가 너무 많은 문서(50개 초과)는 나눌 수 없습니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section content-section" id="related" aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+        <p>표 비교와 함께 엑셀·CSV 정리, 개인정보 가리기, 변환까지 이어서 처리하세요.</p>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="./diff-merge.html">
+          <strong>두 표 비교(Diff) · 키 병합(VLOOKUP 대용)</strong>
+          <span class="rc-desc">두 엑셀·CSV 파일을 공통 키로 짝지어 추가·삭제된 행과 바뀐 셀(이전 → 이후)을 주황으로 강조하고 CSV·XLSX로 저장합니다.</span>
+          <span class="rc-go">두 표 비교하기 →</span>
+        </a>
+        <a class="related-card" href="./mask-sheet.html">
+          <strong>엑셀·CSV 개인정보 자동 마스킹</strong>
+          <span class="rc-desc">전화번호·이메일·주민번호·카드·계좌번호 열을 자동 감지해 부분 마스킹하고 전/후 비교로 확인한 뒤 저장합니다.</span>
+          <span class="rc-go">개인정보 마스킹 열기 →</span>
+        </a>
+        <a class="related-card" href="./index.html">
+          <strong>엑셀·CSV 변환기</strong>
+          <span class="rc-desc">XLSX·CSV·TSV·JSON 형식 변환과 빈 행·중복 행 제거, 정렬, 열 선택을 브라우저에서 처리합니다.</span>
+          <span class="rc-go">엑셀·CSV 변환기 열기 →</span>
+        </a>
+        <a class="related-card" href="./card-analyzer.html">
+          <strong>카드 명세서 CSV 소비 해부기</strong>
+          <span class="rc-desc">카드 명세서를 고정비·큰 지출·반복 결제 의심으로 자동 분류하고 비중 차트와 정리된 CSV를 만듭니다.</span>
+          <span class="rc-go">소비 해부기 열기 →</span>
+        </a>
+        <a class="related-card" href="./guide-euckr.html">
+          <strong>엑셀 CSV 한글 깨짐 해결 가이드</strong>
+          <span class="rc-desc">EUC-KR(CP949) CSV를 엑셀로 열 때 한글이 깨지는 원인과 3초 해결법을 정리했습니다.</span>
+          <span class="rc-go">해결 가이드 보기 →</span>
+        </a>
+        <a class="related-card" href="https://modudot.com/tools">
+          <strong>모두닷 전체 도구</strong>
+          <span class="rc-desc">문서·이미지·생활·금융·비즈니스 도구를 한눈에 보고 바로 이동합니다.</span>
+          <span class="rc-go">전체 도구 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ad-slot" data-ad-slot="merge-split-bottom" aria-hidden="true"></div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <div><strong>모두닷</strong><small>생활에 필요한 작은 도구들</small></div>
+    </div>
+    <nav class="footer-links" aria-label="정책 및 안내">
+      <a href="https://modudot.com/">모두닷 홈</a>
+      <a href="./about.html">사이트 소개</a>
+      <a href="./privacy.html">개인정보 처리방침</a>
+      <a href="./terms.html">이용약관</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2027 모두닷. 모든 도구는 무료로 제공됩니다. 문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+    <span>최종 검토일 2027-01-03 · 모든 엑셀·CSV 처리는 이용자의 브라우저 안에서만 이뤄집니다.</span>
+  </div>
+</footer>
+
+<script src="./vendor/xlsx.full.min.js?v=20" defer></script>
+<script src="./core.js?v=20" defer></script>
+<script src="./merge-core.js?v=20" defer></script>
+<script src="./merge-split.js?v=20" defer></script>
+<script src="./pwa.js?v=20" defer></script>
+</body>
+</html>

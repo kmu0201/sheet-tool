@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>엑셀·CSV 개인정보 자동 마스킹 — 전화·이메일·주민번호·카드·계좌 가리기 (100% 브라우저 처리) | 모두닷</title>
+<meta name="description" content="엑셀·CSV 표에서 전화번호, 이메일, 주민등록번호, 카드번호, 계좌번호 열을 자동으로 감지해 010-****-5678, ho***@example.com, 990101-1******처럼 부분 마스킹하거나 전체 가리고, 전/후 비교 후 CSV·XLSX로 저장합니다. 파일은 서버로 0바이트도 전송하지 않고 브라우저에서만 처리합니다.">
+<meta name="keywords" content="엑셀 개인정보 마스킹, CSV 마스킹, 개인정보 가리기, 전화번호 마스킹, 이메일 마스킹, 주민번호 가리기, 카드번호 마스킹, 계좌번호 마스킹, 엑셀 개인정보 삭제, 명단 가리기, 개인정보 비식별화, 로컬 마스킹">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<meta name="author" content="모두닷">
+<link rel="canonical" href="https://sheettool.modudot.com/mask-sheet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="엑셀·CSV 개인정보 자동 마스킹 — 전화·이메일·주민번호·카드·계좌 가리기 (100% 브라우저 처리) | 모두닷">
+<meta property="og:description" content="엑셀·CSV 속 전화번호·이메일·주민번호·카드·계좌번호 열을 자동 감지해 부분 마스킹·전체 가리기로 바꾸고 전/후 비교 후 CSV·XLSX로 저장합니다. 서버 전송 0바이트.">
+<meta property="og:url" content="https://sheettool.modudot.com/mask-sheet.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="엑셀·CSV 개인정보 자동 마스킹 — 전화·이메일·주민번호·카드·계좌 가리기 (100% 브라우저 처리) | 모두닷">
+<meta name="twitter:description" content="엑셀·CSV 속 전화번호·이메일·주민번호·카드·계좌번호 열을 자동 감지해 부분 마스킹·전체 가리기로 바꾸고 전/후 비교 후 CSV·XLSX로 저장합니다. 서버 전송 0바이트.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=20">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-3354868182171200">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://sheettool.modudot.com/mask-sheet.html#app",
+      "name": "엑셀·CSV 개인정보 자동 마스킹 정리기",
+      "url": "https://sheettool.modudot.com/mask-sheet.html",
+      "description": "엑셀·CSV 표에서 전화번호·이메일·주민등록번호·카드번호·계좌번호 패턴 열을 자동 감지해 부분 마스킹(010-****-5678, ho***@example.com 등) 또는 전체 가리기로 바꾸고 전/후 비교 후 CSV·XLSX로 저장하는 무료 도구. 서버 전송 0바이트.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "browserRequirements": "JavaScript, HTML5",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "입력 — .csv · .tsv · .xlsx · .xls 업로드(최대 10MB, 20,000행), EUC-KR(CP949) 자동 감지, 허구 예시 파일 체험",
+        "열 자동 감지 — 전화번호 · 이메일 · 주민등록번호 · 카드번호 · 계좌번호 패턴을 열 단위로 판별해 유형과 일치 건수 표시",
+        "수동 지정 — 열마다 마스킹 유형(자동 감지·마스킹 안 함·5가지 유형)과 방식(부분 마스킹·전체 가리기) 선택",
+        "미리보기 — 마스킹 전 → 후 비교 목록, 마스킹된 셀을 주황으로 강조한 마스킹 후 표(상위 100행)",
+        "저장 — 마스킹한 CSV(UTF-8 BOM) · XLSX(텍스트 저장), 원본 파일은 그대로 유지",
+        "로컬 보안 — 표 내용과 마스킹 결과를 서버로 전송·저장하지 않는 100% 브라우저 처리(서버 전송 0바이트)"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://modudot.com/#website",
+        "name": "모두닷",
+        "alternateName": [
+          "modudot",
+          "modudot.com"
+        ],
+        "url": "https://modudot.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "모두닷 엑셀·CSV 변환기",
+          "item": "https://sheettool.modudot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "개인정보 자동 마스킹 정리기",
+          "item": "https://sheettool.modudot.com/mask-sheet.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 파일 읽기, 개인정보 패턴 감지, 마스킹, 미리보기, CSV·XLSX 저장까지 모두 브라우저 안에서 처리하며 서버로 보내는 데이터는 0바이트입니다. 파일 내용은 서버에 저장되지 않으며, 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 개인정보를 자동으로 찾나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전화번호(휴대폰·지역번호), 이메일, 주민등록번호, 카드번호, 계좌번호 다섯 가지를 찾습니다. 열 안의 비어 있지 않은 값 중 30% 이상이 특정 패턴과 맞으면 그 열을 해당 유형으로 제안하고, 열 설정에 유형과 일치 건수를 함께 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마스킹 결과는 어떻게 바뀌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부분 마스킹은 전화번호 010-1234-5678을 010-****-5678로, 이메일 hong.gildong@example.com을 ho***@example.com으로, 주민등록번호 990101-1234567을 990101-1******로, 카드번호 1234-5678-9012-3456을 1234-****-****-3456으로, 계좌번호 110-123-456789를 110-***-**6789로 바꿉니다. 하이픈 같은 구분 기호는 그대로 두고 가운데 숫자만 별표로 가립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동 감지가 틀리거나 열을 직접 지정하고 싶으면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "결과 화면의 ‘개인정보 열 설정’에서 열마다 마스킹 유형(자동 감지·마스킹 안 함·전화번호·이메일·주민등록번호·카드번호·계좌번호)과 방식(부분 마스킹·전체 가리기)을 직접 고를 수 있습니다. 바꾸는 즉시 전/후 비교와 미리보기가 다시 계산됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계좌번호는 어떻게 구분하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "숫자 10~16자리에 하이픈이 1개 이상 있는 값을 계좌번호 후보로 봅니다. 주민등록번호·카드번호·전화번호를 먼저 걸러낸 뒤 남은 값만 계좌번호로 판정하므로, 날짜나 품번이 계좌번호로 잡힐 수 있습니다. 전/후 비교에서 확인한 뒤 유형을 바꾸거나 마스킹 안 함으로 지정해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전체 가리기는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "열의 방식을 ‘전체 가리기’로 바꾸면 패턴과 관계없이 그 열의 비어 있지 않은 모든 글자를 글자 수만큼 별표로 바꿉니다. 예를 들어 010-1234-5678은 ***-****-****이 됩니다. 이름·주소처럼 패턴으로 찾기 어려운 열을 통째로 숨길 때 쓰세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마스킹한 결과는 어떻게 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "마스킹 후 CSV(UTF-8 BOM) 또는 XLSX로 저장합니다. 원본 파일은 바뀌지 않고 ‘원본이름-masked’라는 새 이름으로 내려받습니다. XLSX는 앞자리 0을 지키도록 모든 셀을 텍스트로 저장합니다. 저장 전에 전/후 비교와 마스킹 후 미리보기로 빠진 열이 없는지 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부분 마스킹만으로 개인정보가 안전한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부분 마스킹은 가독성과 업무 활용을 위해 일부만 가리는 방식이라, 같은 정보를 다른 표와 맞춰 보면 재식별될 수 있습니다. 외부로 보내는 파일이라면 이름·주소·메모 열도 함께 확인하고, 필요하면 전체 가리기를 쓰세요. 원본 파일은 따로 안전하게 보관하고, 이 도구는 참고용으로만 사용해 주세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="모두닷 앱 설치 안내"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/" aria-current="page">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guide-euckr.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <details class="nav-more">
+        <summary>메뉴 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu" id="site-menu">
+          <p class="nav-more-title">페이지</p>
+          <a href="./index.html">엑셀·CSV 변환기 홈</a>
+          <a href="./card-analyzer.html">카드 명세서 소비 해부기</a>
+          <a href="./diff-merge.html">두 표 비교(Diff)·키 병합</a>
+          <a href="./merge-split.html">여러 파일 합치기·시트 분리</a>
+          <a href="./mask-sheet.html">개인정보 자동 마스킹</a>
+          <a href="./index.html#guide">사용 가이드</a>
+          <a href="./index.html#faq">자주 묻는 질문</a>
+          <p class="nav-more-title">가이드 · 안내</p>
+          <a href="./guide-euckr.html">엑셀 CSV 한글 깨짐 해결 가이드</a>
+          <a href="https://modudot.com/about">소개</a>
+          <a href="./privacy.html">개인정보 처리방침</a>
+          <a href="./terms.html">이용약관</a>
+        </div>
+      </details>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">모두닷 엑셀·CSV 변환기 · 개인정보 자동 마스킹</span>
+    <div class="trust-badge" role="note"><svg class="tb-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> 서버 전송 0바이트 — 표 내용이 기기 밖으로 나가지 않습니다</div>
+    <h1>엑셀·CSV 속 개인정보,<br class="br-wide"> 저장 전에 자동으로 가립니다</h1>
+    <p class="lead">명단·거래처 표를 올리면 전화번호·이메일·주민등록번호·카드번호·계좌번호 열을 자동으로 찾아 010-****-5678, ho***@example.com, 990101-1******처럼 가립니다. 열마다 유형과 방식을 바꿀 수 있고, 전/후 비교로 확인한 뒤 CSV·XLSX로 저장합니다. 서버로 보내는 데이터는 0바이트입니다.</p>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap"><div class="ad-slot" data-ad-slot="mask-sheet-top" aria-hidden="true"></div></div>
+
+  <section class="section tool-section" id="tool" aria-labelledby="tool-title">
+    <div class="wrap">
+      <div class="sel-head">
+        <div>
+          <h2 id="tool-title">개인정보 자동 마스킹 정리기</h2>
+          <p>명단·거래처 표를 올리면 전화번호·이메일·주민번호·카드·계좌번호 열을 찾아 가립니다. 열마다 유형과 방식을 직접 바꿀 수 있고, 마스킹 전/후를 나란히 확인한 뒤 저장합니다.</p>
+        </div>
+        <span class="local-chip">서버 전송 0바이트 · 100% 로컬 처리</span>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="개인정보를 가릴 표 파일 추가 — 클릭하거나 파일을 끌어다 놓으세요">
+        <div class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="m9.3 12.2 1.9 1.9 3.5-3.7"/></svg></div>
+        <strong>개인정보를 가릴 표를 여기로 끌어다 놓거나 클릭해서 선택하세요</strong>
+        <span>.csv · .tsv · .xlsx · 최대 10MB · 인코딩 자동 감지(UTF-8 / EUC-KR·CP949)</span>
+        <button type="button" class="btn primary" id="pick-btn">파일 선택</button>
+        <span class="dropzone-note">파일은 기기 밖으로 나가지 않습니다.</span>
+        <input type="file" id="file-input" accept=".csv,.tsv,.xlsx,.xls,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+      </div>
+
+      <div class="ca-sample-bar">
+        <button type="button" class="btn" id="sample-btn">예시 파일 체험</button>
+        <span class="ca-sample-note">전부 허구인 가상의 연락처 명단(4행)으로 열 자동 감지와 전/후 마스킹을 먼저 볼 수 있습니다.</span>
+      </div>
+
+      <div id="file-alert" class="alert" role="alert" hidden></div>
+
+      <div id="file-info" class="file-info" aria-live="polite" hidden>
+        <span class="file-info-name" id="file-name"></span>
+        <span class="badge" id="file-size" hidden></span>
+        <span class="badge ok" id="file-format"></span>
+        <span class="badge info" id="file-encoding"></span>
+        <span class="badge" id="file-rows"></span>
+      </div>
+
+      <div class="workspace">
+        <section class="panel results-panel" aria-labelledby="result-title">
+          <div class="results-head">
+            <div>
+              <h2 id="result-title">마스킹 결과</h2>
+              <p id="result-summary" class="summary-text" aria-live="polite">아직 불러온 표가 없습니다.</p>
+            </div>
+          </div>
+
+          <div id="result-empty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="m9.3 12.2 1.9 1.9 3.5-3.7"/></svg></div>
+            <strong>아직 마스킹할 표가 없습니다</strong>
+            <p>위 영역에 명단·거래처 표(.csv · .tsv · .xlsx)를 끌어다 놓거나 <strong>파일 선택</strong>을 눌러 주세요. 파일이 없다면 <strong>예시 파일 체험</strong>으로 열 자동 감지와 마스킹 전/후를 먼저 확인할 수 있습니다.</p>
+          </div>
+
+          <div id="result-area" hidden>
+            <div class="stats-grid" aria-label="마스킹 요약">
+              <div class="stat-card is-accent">
+                <span class="stat-label">마스킹한 셀</span>
+                <span class="stat-value" id="stat-cells">0</span>
+                <span class="stat-sub">가린 값 개수</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">대상 열</span>
+                <span class="stat-value" id="stat-cols">0</span>
+                <span class="stat-sub">마스킹한 열 수</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">데이터 행</span>
+                <span class="stat-value" id="stat-rows">0</span>
+                <span class="stat-sub">헤더 제외</span>
+              </div>
+            </div>
+            <div class="mc-type-badges" aria-label="유형별 마스킹 건수">
+              <span class="badge" id="type-phone">전화번호 0</span>
+              <span class="badge" id="type-email">이메일 0</span>
+              <span class="badge" id="type-rrn">주민등록번호 0</span>
+              <span class="badge" id="type-card">카드번호 0</span>
+              <span class="badge" id="type-account">계좌번호 0</span>
+            </div>
+
+            <p class="ca-security" role="note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span>서버 전송 0바이트 — 표 내용과 마스킹 결과는 이 기기 안에서만 처리되며 서버에 저장·전송되지 않습니다.</span></p>
+
+            <div id="col-config-wrap">
+              <h3 class="ca-section-title" id="col-config-title">개인정보 열 설정</h3>
+              <p class="ca-caption">열마다 자동으로 찾은 유형과 일치 건수를 보여 줍니다. 다른 유형으로 가리거나 통째로 숨기려면 유형·방식을 바꿔 보세요.</p>
+              <div id="col-config" class="mc-col-config" role="group" aria-labelledby="col-config-title"></div>
+            </div>
+
+            <h3 class="ca-section-title" id="compare-title">마스킹 전 → 후 비교</h3>
+            <p id="compare-empty" class="ca-empty-line">마스킹한 셀이 없습니다. 열 설정에서 마스킹할 유형을 직접 골라 보세요.</p>
+            <ul id="compare-list" class="mc-compare-list" aria-labelledby="compare-title" hidden></ul>
+            <p id="compare-caption" class="ca-caption" hidden></p>
+
+            <h3 class="ca-section-title" id="mask-table-title">마스킹 후 미리보기</h3>
+            <div class="preview-wrap" tabindex="0" role="region" aria-labelledby="mask-table-title">
+              <table class="preview-table" id="mask-table">
+                <thead id="mask-thead"></thead>
+                <tbody id="mask-tbody"></tbody>
+              </table>
+            </div>
+            <p class="preview-caption" id="mask-caption"></p>
+
+            <div class="ca-actions">
+              <button type="button" class="btn primary" id="download-csv" disabled>⬇ 마스킹한 CSV 다운로드</button>
+              <button type="button" class="btn ghost" id="download-xlsx" disabled>⬇ 마스킹한 XLSX 다운로드</button>
+            </div>
+            <p id="status" class="sr-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </section>
+
+        <aside class="panel settings-panel" aria-labelledby="settings-title">
+          <details class="settings-fold" id="settings-fold" open>
+            <summary class="settings-summary">
+              <h2 id="settings-title">읽기 설정</h2>
+            </summary>
+            <div class="settings-body">
+              <div class="field-group">
+                <label for="encoding-select">CSV 인코딩</label>
+                <select id="encoding-select">
+                  <option value="auto" selected>자동 감지 (UTF-8 / EUC-KR·CP949)</option>
+                  <option value="utf-8">UTF-8</option>
+                  <option value="euc-kr">EUC-KR(CP949)</option>
+                </select>
+                <p class="field-hint">한국에서 만든 명단 CSV는 EUC-KR(CP949)인 경우가 많아 자동으로 판별합니다. 엑셀(.xlsx)에는 적용되지 않습니다.</p>
+              </div>
+
+              <label class="check-line is-plain" for="opt-header">
+                <input type="checkbox" id="opt-header" checked>
+                <span class="check-text"><strong>첫 행을 열 이름(헤더)으로 사용</strong><small>끄면 첫 행부터 데이터로 보고 ‘열 1, 열 2…’로 표시합니다.</small></span>
+              </label>
+
+              <hr class="panel-divider">
+              <p class="panel-section-title">마스킹 규칙 요약</p>
+              <ul class="ms-guide-list">
+                <li><strong>전화번호</strong> — 가운데 자리를 가립니다. 010-1234-5678 → 010-****-5678</li>
+                <li><strong>이메일</strong> — 아이디 앞 2글자만 남깁니다. hong.gildong@example.com → ho***@example.com</li>
+                <li><strong>주민등록번호</strong> — 앞 6자리와 첫 1자리만 남깁니다. 990101-1234567 → 990101-1******</li>
+                <li><strong>카드번호</strong> — 앞 4자리와 끝 4자리만 남깁니다.</li>
+                <li><strong>계좌번호</strong> — 앞 3자리와 끝 4자리만 남깁니다.</li>
+              </ul>
+
+              <button type="button" class="btn ghost block" id="reset-btn">초기화</button>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ad-slot" data-ad-slot="mask-sheet-after-result" aria-hidden="true"></div></div>
+
+  <section class="section content-section" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="guide-title">개인정보 마스킹 사용 방법</h2>
+        <p>명단을 밖으로 보내기 전에 전화·이메일·주민번호·카드·계좌번호를 가립니다</p>
+      </div>
+      <p class="guide-intro">거래처 명단, 행사 참석자 표, 상담 기록처럼 이름과 연락처가 섞인 엑셀·CSV를 메신저나 메일로 그대로 보내면 개인정보가 그대로 돌아다니게 됩니다. 이 도구는 파일을 <strong>브라우저 안에서만</strong> 읽어 전화번호·이메일·주민등록번호·카드번호·계좌번호 열을 찾아내고, 열마다 부분 마스킹이나 전체 가리기로 바꾼 뒤 <strong>전/후 비교</strong>로 확인하게 해 줍니다. 서버로 보내는 데이터는 0바이트입니다.</p>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">1</span>파일 올리기와 열 자동 감지</h3>
+          <p>명단 표(<code>.csv</code>·<code>.tsv</code>·<code>.xlsx</code>·<code>.xls</code>, 최대 10MB·20,000행)를 끌어다 놓거나 <strong>파일 선택</strong>으로 불러옵니다. CSV는 <strong>UTF-8 / EUC-KR(CP949)</strong>을 자동으로 감지해 한글이 깨지지 않게 읽습니다. 표를 읽으면 열마다 값의 모양을 살펴 <strong>전화번호(휴대폰·지역번호) · 이메일 · 주민등록번호 · 카드번호 · 계좌번호</strong> 중 어떤 유형인지 찾고, 열 안의 비어 있지 않은 값 중 30% 이상이 맞으면 그 유형으로 제안합니다. 열 설정에는 ‘휴대폰 · 전화번호 4/4’처럼 유형과 일치 건수가 함께 표시됩니다.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">2</span>부분 마스킹 · 전체 가리기 · 수동 지정</h3>
+          <p>기본은 <strong>부분 마스킹</strong>입니다. 전화번호는 가운데 자리를, 이메일은 아이디 앞 2글자만 남기고, 주민등록번호는 앞 6자리와 하이픈 뒤 첫 1자리만 남깁니다. 카드번호는 앞 4자리와 끝 4자리, 계좌번호는 앞 3자리와 끝 4자리를 남기고 구분 기호(하이픈 등)는 그대로 둡니다. 자동 감지가 맞지 않거나 이름·주소처럼 패턴으로 찾기 어려운 열은 <strong>개인정보 열 설정</strong>에서 유형을 직접 고르거나 <strong>전체 가리기</strong>로 바꿀 수 있습니다. 전체 가리기는 글자 수만큼 별표로 바꿔 <code>***-****-****</code>처럼 표시합니다.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">3</span>전/후 비교로 빠진 개인정보 확인하기</h3>
+          <p>마스킹을 적용하면 <strong>마스킹 전 → 후 비교</strong> 목록에 행 번호·열 이름·유형과 함께 <code>010-1234-5678 → 010-****-5678</code>처럼 바뀐 값이 나란히 표시됩니다. 아래 <strong>마스킹 후 미리보기</strong> 표는 상위 100행을 보여 주며, 연한 주황 칸이 마스킹된 셀입니다. 이름·주소·메모처럼 자동 감지 대상이 아닌 열에 개인정보가 남아 있지 않은지 표를 한 번 훑어보고, 필요하면 그 열을 직접 유형 지정하거나 전체 가리기로 바꿔 주세요.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">4</span>CSV·XLSX 저장과 안전한 공유</h3>
+          <p>확인을 마쳤으면 <strong>마스킹한 CSV</strong>(UTF-8 BOM) 또는 <strong>마스킹한 XLSX</strong>로 저장합니다. 원본 파일은 바뀌지 않고 <code>원본이름-masked</code>라는 새 이름으로 내려받습니다. XLSX는 앞자리 0을 지키도록 모든 셀을 텍스트로 저장합니다. 부분 마스킹은 업무에 계속 쓸 수 있게 일부만 가리는 방식이라, 다른 표와 맞춰 보면 재식별될 수 있습니다. 외부로 보내는 파일이라면 전체 가리기를 고려하고, 원본 파일은 따로 안전하게 보관하세요.</p>
+        </article>
+      </div>
+
+      <div class="guide-card ca-rules-card">
+        <h3>마스킹 결과 예시</h3>
+        <div class="table-wrap ca-rules">
+          <table>
+            <thead>
+              <tr><th>유형</th><th>마스킹 전 (허구 예시)</th><th>부분 마스킹 후</th><th>남기는 부분</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>전화번호</td><td>010-1234-5678</td><td><span class="mask-after">010-****-5678</span></td><td>앞 3자리 · 끝 4자리</td></tr>
+              <tr><td>이메일</td><td>hong.gildong@example.com</td><td><span class="mask-after">ho***@example.com</span></td><td>아이디 앞 2글자 · 도메인</td></tr>
+              <tr><td>주민등록번호</td><td>990101-1234567</td><td><span class="mask-after">990101-1******</span></td><td>앞 6자리 · 첫 1자리</td></tr>
+              <tr><td>카드번호</td><td>1234-5678-9012-3456</td><td><span class="mask-after">1234-****-****-3456</span></td><td>앞 4자리 · 끝 4자리</td></tr>
+              <tr><td>계좌번호</td><td>110-123-456789</td><td><span class="mask-after">110-***-**6789</span></td><td>앞 3자리 · 끝 4자리</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ca-rules-note">표의 예시 값은 모두 허구입니다. 판정 순서는 <strong>주민등록번호 → 카드번호 → 전화번호 → 이메일 → 계좌번호</strong>이며, 앞의 유형에 해당하지 않는 값만 계좌번호 후보가 됩니다.</p>
+      </div>
+
+      <div class="callout">
+        <h3>서버 전송 0바이트 — 왜 브라우저에서만 처리하나요?</h3>
+        <p>개인정보를 가리는 도구에 원본을 올리면, 가리기 전 원본이 그 서버에 남는 순간 의미가 없어집니다. 이 도구는 파일 읽기·패턴 감지·마스킹·미리보기·저장까지 모두 브라우저 안에서 처리하며 파일 내용을 서버로 전송하거나 저장하지 않습니다. 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용하고 표 내용과는 무관합니다. <a href="https://www.law.go.kr/법령/개인정보보호법">개인정보보호법</a> 제29조는 개인정보처리자가 안전성 확보 조치를 하도록 정하고, 제28조의2는 가명정보 처리의 원칙을 정합니다. 이 도구의 마스킹은 참고용이며 법적 가명처리·익명처리의 적법성을 보장하지는 않습니다.</p>
+      </div>
+
+      <div class="callout">
+        <h3>마스킹만으로 끝이 아닙니다 — 함께 확인할 것</h3>
+        <p>자동 감지는 전화·이메일·주민번호·카드·계좌번호 다섯 가지 패턴만 찾습니다. <strong>이름, 주소, 생년월일, 병명, 메모</strong>처럼 패턴이 없는 개인정보는 열 설정에서 직접 <strong>전체 가리기</strong>로 지정해 주세요. 날짜나 품번이 계좌번호로 잘못 잡힐 수 있으니 전/후 비교에서 바뀐 값을 꼭 확인하고, 필요하면 유형을 바꾸거나 ‘마스킹 안 함’으로 되돌리세요. 내려받은 파일은 받은 뒤 안전한 곳에 보관하고, 원본 파일은 용도가 끝나면 삭제하는 습관이 좋습니다.</p>
+      </div>
+
+      <div class="callout">
+        <h3>참고한 공식 자료</h3>
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/개인정보보호법">국가법령정보센터 — 개인정보보호법(제28조의2 가명정보, 제29조 안전조치 의무 등)</a></li>
+          <li><a href="https://www.pipc.go.kr/">개인정보보호위원회 — 가명정보 처리 가이드라인·안전성 확보조치 기준</a></li>
+          <li><a href="https://www.kisa.or.kr/">한국인터넷진흥원(KISA) — 개인정보 기술적·관리적 보호조치 안내</a></li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <h3>더 읽어 보기</h3>
+        <p>가리기 전에 두 표를 대조해야 한다면 <a href="./diff-merge.html">두 표 비교(Diff)·키 병합</a>, 여러 명단을 하나로 합친 뒤 가리려면 <a href="./merge-split.html">여러 파일 합치기·시트 분리</a>로 이어서 처리하세요. 형식 변환은 <a href="./index.html">엑셀·CSV 변환기</a>, 한글 깨짐은 <a href="./guide-euckr.html">엑셀 CSV 한글 깨짐 해결 가이드</a>에서 확인할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section content-section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p>파일 전송 여부, 지원 형식, 동작 기준에 대해 많이 묻는 것들</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>파일이 서버로 전송되나요?</summary>
+          <div class="faq-a"><p>아니요. 파일 읽기, 개인정보 패턴 감지, 마스킹, 미리보기, CSV·XLSX 저장까지 모두 브라우저 안에서 처리하며 서버로 보내는 데이터는 0바이트입니다. 파일 내용은 서버에 저장되지 않으며, 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>어떤 개인정보를 자동으로 찾나요?</summary>
+          <div class="faq-a"><p>전화번호(휴대폰·지역번호), 이메일, 주민등록번호, 카드번호, 계좌번호 다섯 가지를 찾습니다. 열 안의 비어 있지 않은 값 중 30% 이상이 특정 패턴과 맞으면 그 열을 해당 유형으로 제안하고, 열 설정에 유형과 일치 건수를 함께 보여 줍니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>마스킹 결과는 어떻게 바뀌나요?</summary>
+          <div class="faq-a"><p>부분 마스킹은 전화번호 010-1234-5678을 010-****-5678로, 이메일 hong.gildong@example.com을 ho***@example.com으로, 주민등록번호 990101-1234567을 990101-1******로, 카드번호 1234-5678-9012-3456을 1234-****-****-3456으로, 계좌번호 110-123-456789를 110-***-**6789로 바꿉니다. 하이픈 같은 구분 기호는 그대로 두고 가운데 숫자만 별표로 가립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>자동 감지가 틀리거나 열을 직접 지정하고 싶으면 어떻게 하나요?</summary>
+          <div class="faq-a"><p>결과 화면의 ‘개인정보 열 설정’에서 열마다 마스킹 유형(자동 감지·마스킹 안 함·전화번호·이메일·주민등록번호·카드번호·계좌번호)과 방식(부분 마스킹·전체 가리기)을 직접 고를 수 있습니다. 바꾸는 즉시 전/후 비교와 미리보기가 다시 계산됩니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>계좌번호는 어떻게 구분하나요?</summary>
+          <div class="faq-a"><p>숫자 10~16자리에 하이픈이 1개 이상 있는 값을 계좌번호 후보로 봅니다. 주민등록번호·카드번호·전화번호를 먼저 걸러낸 뒤 남은 값만 계좌번호로 판정하므로, 날짜나 품번이 계좌번호로 잡힐 수 있습니다. 전/후 비교에서 확인한 뒤 유형을 바꾸거나 마스킹 안 함으로 지정해 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>전체 가리기는 어떻게 되나요?</summary>
+          <div class="faq-a"><p>열의 방식을 ‘전체 가리기’로 바꾸면 패턴과 관계없이 그 열의 비어 있지 않은 모든 글자를 글자 수만큼 별표로 바꿉니다. 예를 들어 010-1234-5678은 ***-****-****이 됩니다. 이름·주소처럼 패턴으로 찾기 어려운 열을 통째로 숨길 때 쓰세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>마스킹한 결과는 어떻게 저장되나요?</summary>
+          <div class="faq-a"><p>마스킹 후 CSV(UTF-8 BOM) 또는 XLSX로 저장합니다. 원본 파일은 바뀌지 않고 ‘원본이름-masked’라는 새 이름으로 내려받습니다. XLSX는 앞자리 0을 지키도록 모든 셀을 텍스트로 저장합니다. 저장 전에 전/후 비교와 마스킹 후 미리보기로 빠진 열이 없는지 확인해 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>부분 마스킹만으로 개인정보가 안전한가요?</summary>
+          <div class="faq-a"><p>부분 마스킹은 가독성과 업무 활용을 위해 일부만 가리는 방식이라, 같은 정보를 다른 표와 맞춰 보면 재식별될 수 있습니다. 외부로 보내는 파일이라면 이름·주소·메모 열도 함께 확인하고, 필요하면 전체 가리기를 쓰세요. 원본 파일은 따로 안전하게 보관하고, 이 도구는 참고용으로만 사용해 주세요.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section content-section" id="related" aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+        <p>표 비교와 함께 엑셀·CSV 정리, 개인정보 가리기, 변환까지 이어서 처리하세요.</p>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="./diff-merge.html">
+          <strong>두 표 비교(Diff) · 키 병합(VLOOKUP 대용)</strong>
+          <span class="rc-desc">두 엑셀·CSV 파일을 공통 키로 짝지어 추가·삭제된 행과 바뀐 셀(이전 → 이후)을 주황으로 강조하고 CSV·XLSX로 저장합니다.</span>
+          <span class="rc-go">두 표 비교하기 →</span>
+        </a>
+        <a class="related-card" href="./merge-split.html">
+          <strong>여러 파일 합치기 · 시트 분리 → ZIP</strong>
+          <span class="rc-desc">최대 20개 파일을 헤더 이름 기준으로 하나로 합치고, 다중 시트 엑셀은 시트별 CSV 묶음 ZIP으로 나눕니다.</span>
+          <span class="rc-go">합치기·분리 도구 열기 →</span>
+        </a>
+        <a class="related-card" href="./index.html">
+          <strong>엑셀·CSV 변환기</strong>
+          <span class="rc-desc">XLSX·CSV·TSV·JSON 형식 변환과 빈 행·중복 행 제거, 정렬, 열 선택을 브라우저에서 처리합니다.</span>
+          <span class="rc-go">엑셀·CSV 변환기 열기 →</span>
+        </a>
+        <a class="related-card" href="./card-analyzer.html">
+          <strong>카드 명세서 CSV 소비 해부기</strong>
+          <span class="rc-desc">카드 명세서를 고정비·큰 지출·반복 결제 의심으로 자동 분류하고 비중 차트와 정리된 CSV를 만듭니다.</span>
+          <span class="rc-go">소비 해부기 열기 →</span>
+        </a>
+        <a class="related-card" href="./guide-euckr.html">
+          <strong>엑셀 CSV 한글 깨짐 해결 가이드</strong>
+          <span class="rc-desc">EUC-KR(CP949) CSV를 엑셀로 열 때 한글이 깨지는 원인과 3초 해결법을 정리했습니다.</span>
+          <span class="rc-go">해결 가이드 보기 →</span>
+        </a>
+        <a class="related-card" href="https://modudot.com/tools">
+          <strong>모두닷 전체 도구</strong>
+          <span class="rc-desc">문서·이미지·생활·금융·비즈니스 도구를 한눈에 보고 바로 이동합니다.</span>
+          <span class="rc-go">전체 도구 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ad-slot" data-ad-slot="mask-sheet-bottom" aria-hidden="true"></div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <div><strong>모두닷</strong><small>생활에 필요한 작은 도구들</small></div>
+    </div>
+    <nav class="footer-links" aria-label="정책 및 안내">
+      <a href="https://modudot.com/">모두닷 홈</a>
+      <a href="./about.html">사이트 소개</a>
+      <a href="./privacy.html">개인정보 처리방침</a>
+      <a href="./terms.html">이용약관</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2027 모두닷. 모든 도구는 무료로 제공됩니다. 문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+    <span>최종 검토일 2027-01-03 · 모든 엑셀·CSV 처리는 이용자의 브라우저 안에서만 이뤄집니다.</span>
+  </div>
+</footer>
+
+<script src="./vendor/xlsx.full.min.js?v=20" defer></script>
+<script src="./core.js?v=20" defer></script>
+<script src="./mask-core.js?v=20" defer></script>
+<script src="./mask-sheet.js?v=20" defer></script>
+<script src="./pwa.js?v=20" defer></script>
+</body>
+</html>

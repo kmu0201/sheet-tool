@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>엑셀·CSV 두 표 비교(Diff) &amp; 키 병합 — 추가·삭제 행·변경 셀 한눈에 (100% 브라우저 처리) | 모두닷</title>
+<meta name="description" content="엑셀·CSV 두 파일을 키(사번·상품코드 등)로 짝지어 추가된 행, 삭제된 행, 바뀐 셀(이전 → 이후 주황 강조), 동일 행을 보여 주고 결과 CSV·XLSX로 저장합니다. EUC-KR(CP949) 자동 감지, 파일은 서버로 전송되지 않고 브라우저에서만 처리합니다.">
+<meta name="keywords" content="엑셀 비교, CSV 비교, 두 파일 비교, 엑셀 diff, 변경된 셀 찾기, VLOOKUP 대용, 키 병합, 두 표 차이, 엑셀 대조, 명단 대조, 단가표 비교, 변경 내역">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<meta name="author" content="모두닷">
+<link rel="canonical" href="https://sheettool.modudot.com/diff-merge.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="엑셀·CSV 두 표 비교(Diff) &amp; 키 병합 — 추가·삭제 행·변경 셀 한눈에 (100% 브라우저 처리) | 모두닷">
+<meta property="og:description" content="두 엑셀·CSV 파일을 공통 키로 맞춰 비교해 추가·삭제·변경 셀(이전 → 이후)·동일 행을 보여 주고 CSV·XLSX로 저장합니다. 파일은 기기 안에서만 처리합니다.">
+<meta property="og:url" content="https://sheettool.modudot.com/diff-merge.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="엑셀·CSV 두 표 비교(Diff) &amp; 키 병합 — 추가·삭제 행·변경 셀 한눈에 (100% 브라우저 처리) | 모두닷">
+<meta name="twitter:description" content="두 엑셀·CSV 파일을 공통 키로 맞춰 비교해 추가·삭제·변경 셀(이전 → 이후)·동일 행을 보여 주고 CSV·XLSX로 저장합니다. 파일은 기기 안에서만 처리합니다.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=20">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-3354868182171200">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://sheettool.modudot.com/diff-merge.html#app",
+      "name": "두 표 비교(Diff)·키 병합 — 엑셀·CSV 두 파일 대조",
+      "url": "https://sheettool.modudot.com/diff-merge.html",
+      "description": "엑셀·CSV 두 파일을 공통 키로 짝지어 추가된 행·삭제된 행·바뀐 셀(이전 → 이후)·동일 행을 보여 주고 결과 CSV·XLSX로 저장하는 무료 도구. 서버 전송 없이 브라우저 안에서만 처리합니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "browserRequirements": "JavaScript, HTML5",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "입력 — 파일 A(원본)·파일 B(이후) 각각 .csv · .tsv · .xlsx · .xls 업로드(파일당 10MB, 20,000행), 인코딩 자동 감지(UTF-8 / EUC-KR·CP949), 내장 예시 파일 체험",
+        "키 병합 — 비교 기준 키 열 자동 추정(사번·코드·이메일 등)과 수동 선택, 헤더 이름 기준 열 자동 정렬",
+        "비교 결과 — 추가된 행 · 삭제된 행 · 변경된 행 · 변경된 셀 · 동일 행 건수와 필터 탭(전체·변경·추가·삭제·동일)",
+        "변경 셀 강조 — 바뀐 칸마다 이전 값(취소선)→이후 값(주황) 표시, 변경된 셀 목록 따로 보기",
+        "저장 — 결과 CSV(UTF-8 BOM) · XLSX(텍스트 저장으로 앞자리 0 보존), 상태·키·비교 열·변경 내역 포함",
+        "로컬 보안 — 두 파일과 비교 결과를 서버로 전송·저장하지 않는 100% 브라우저 처리"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://modudot.com/#website",
+        "name": "모두닷",
+        "alternateName": [
+          "modudot",
+          "modudot.com"
+        ],
+        "url": "https://modudot.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "모두닷 엑셀·CSV 변환기",
+          "item": "https://sheettool.modudot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "두 표 비교(Diff)·키 병합",
+          "item": "https://sheettool.modudot.com/diff-merge.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "두 파일이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 파일 읽기, 키 맞추기, 비교, 결과 CSV·XLSX 저장까지 모두 브라우저 안에서 처리합니다. 두 파일과 비교 결과는 서버로 전송되거나 저장되지 않으며, 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 파일을 올릴 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "엑셀(.xlsx·.xls), CSV, TSV 파일을 지원하며 파일당 최대 10MB, 데이터 20,000행까지 비교합니다. CSV·TSV는 UTF-8과 EUC-KR(CP949) 인코딩을 자동으로 감지하고, 엑셀 파일은 첫 번째 시트를 읽습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비교 기준 키 열은 어떻게 정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "두 파일을 올리면 헤더 이름(사번·코드·이메일·이름 등)과 값 모양을 보고 키 열을 자동으로 추정합니다. 결과가 다르면 설정의 ‘비교 기준 키 열’에서 직접 고르면 되고, 파일 B에 같은 이름의 열이 있으면 B의 키 열도 자동으로 따라갑니다. 이름이 다르면 B의 키 열을 따로 고를 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "추가·삭제·변경은 어떤 기준으로 판정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "선택한 키 값으로 두 파일의 행을 짝짓습니다. 파일 A에만 있는 키는 삭제, B에만 있는 키는 추가, 양쪽에 있으면서 비교 열의 값이 하나라도 다르면 변경, 모두 같으면 동일입니다. 값 비교는 앞뒤 공백을 지우고 하며, 열은 헤더 이름이 같으면 같은 열로 맞춥니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "키가 중복되거나 비어 있는 행은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "키가 같은 행이 여러 개면 먼저 나온 행만 비교하고 겹친 건수를 결과 위에 안내합니다. 키가 비어 있는 행은 비교에서 건너뛰고 몇 건인지 알려 줍니다. 누락된 키는 원본 파일에서 채운 뒤 다시 올려 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결과 파일에는 무엇이 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상태, 키, 비교 열의 값(추가는 B 값, 삭제는 A 값, 변경은 이후 값), 변경 내역 열이 들어갑니다. 변경 내역에는 ‘열 이름: 이전 → 이후’ 형식으로 바뀐 셀이 모두 적힙니다. CSV는 UTF-8 BOM으로, XLSX는 앞자리 0을 지키도록 모든 셀을 텍스트로 저장합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀 VLOOKUP을 대신할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. VLOOKUP은 한쪽 표에 값이 있는지만 확인하지만, 이 도구는 양쪽에만 있는 행(추가·삭제)과 바뀐 셀까지 이전 값과 이후 값으로 함께 보여 줍니다. 사원 명단 대조, 월별 단가표 비교, 거래처 코드 갱신 확인에 활용해 보세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="모두닷 앱 설치 안내"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/" aria-current="page">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guide-euckr.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <details class="nav-more">
+        <summary>메뉴 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu" id="site-menu">
+          <p class="nav-more-title">페이지</p>
+          <a href="./index.html">엑셀·CSV 변환기 홈</a>
+          <a href="./card-analyzer.html">카드 명세서 소비 해부기</a>
+          <a href="./diff-merge.html">두 표 비교(Diff)·키 병합</a>
+          <a href="./merge-split.html">여러 파일 합치기·시트 분리</a>
+          <a href="./mask-sheet.html">개인정보 자동 마스킹</a>
+          <a href="./index.html#guide">사용 가이드</a>
+          <a href="./index.html#faq">자주 묻는 질문</a>
+          <p class="nav-more-title">가이드 · 안내</p>
+          <a href="./guide-euckr.html">엑셀 CSV 한글 깨짐 해결 가이드</a>
+          <a href="https://modudot.com/about">소개</a>
+          <a href="./privacy.html">개인정보 처리방침</a>
+          <a href="./terms.html">이용약관</a>
+        </div>
+      </details>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">모두닷 엑셀·CSV 변환기 · 두 표 비교(Diff)·키 병합</span>
+    <div class="trust-badge" role="note"><svg class="tb-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> 서버 전송 0바이트 — 두 파일 모두 기기 밖으로 나가지 않습니다</div>
+    <h1>두 파일의 다른 행·바뀐 셀을<br class="br-wide"> 이전 → 이후로 한눈에</h1>
+    <p class="lead">엑셀·CSV 두 파일을 공통 키(사번·상품코드·이메일 등)로 짝지어 추가된 행, 삭제된 행, 바뀐 셀(이전 → 이후 주황 강조), 동일 행을 건수와 함께 보여 줍니다. 결과는 CSV·XLSX로 저장하고, 파일은 서버로 보내지 않고 이 기기 안에서만 비교합니다.</p>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap"><div class="ad-slot" data-ad-slot="diff-merge-top" aria-hidden="true"></div></div>
+
+  <section class="section tool-section" id="tool" aria-labelledby="tool-title">
+    <div class="wrap">
+      <div class="sel-head">
+        <div>
+          <h2 id="tool-title">두 표 비교(Diff)·키 병합</h2>
+          <p>비교할 두 파일을 올리면 공통 키(예: 상품코드·사번)로 행을 짝지어 추가된 행·삭제된 행·바뀐 셀을 이전 → 이후로 보여 줍니다. VLOOKUP으로 두 표를 대조하던 일을 브라우저에서 바로 끝냅니다.</p>
+        </div>
+        <span class="local-chip">서버 전송 0바이트 · 100% 로컬 처리</span>
+      </div>
+
+      <div class="dz-pair-grid">
+        <div id="drop-a" class="dropzone is-pair" tabindex="0" role="button" aria-label="파일 A 원본 추가 — 클릭하거나 파일을 끌어다 놓으세요">
+          <span class="dz-side-tag">파일 A · 원본</span>
+          <strong>비교 기준이 되는 원본 파일</strong>
+          <span>.csv · .tsv · .xlsx · 최대 10MB · 인코딩 자동 감지(UTF-8 / EUC-KR·CP949)</span>
+          <button type="button" class="btn primary" id="pick-a">파일 A 선택</button>
+          <span class="dropzone-note">파일은 기기 밖으로 나가지 않습니다.</span>
+          <input type="file" id="file-a" accept=".csv,.tsv,.xlsx,.xls,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+        </div>
+        <div id="drop-b" class="dropzone is-pair" tabindex="0" role="button" aria-label="파일 B 이후 추가 — 클릭하거나 파일을 끌어다 놓으세요">
+          <span class="dz-side-tag">파일 B · 이후</span>
+          <strong>나중에 바뀐 파일(새 버전)</strong>
+          <span>.csv · .tsv · .xlsx · 최대 10MB · 인코딩 자동 감지(UTF-8 / EUC-KR·CP949)</span>
+          <button type="button" class="btn primary" id="pick-b">파일 B 선택</button>
+          <span class="dropzone-note">파일은 기기 밖으로 나가지 않습니다.</span>
+          <input type="file" id="file-b" accept=".csv,.tsv,.xlsx,.xls,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+        </div>
+      </div>
+
+      <div class="ca-sample-bar">
+        <button type="button" class="btn" id="sample-btn">예시 파일 체험</button>
+        <span class="ca-sample-note">가상의 상품 목록 두 달치(5행씩: 추가 1 · 삭제 1 · 변경 2 · 동일 2)로 비교 결과를 먼저 볼 수 있습니다.</span>
+      </div>
+
+      <div id="file-alert" class="alert" role="alert" hidden></div>
+
+      <div class="dz-pair-grid" style="margin-top:10px">
+        <div id="info-a" class="file-info" aria-live="polite" hidden>
+          <span class="file-info-name" id="name-a"></span>
+          <span class="badge ok" id="fmt-a"></span>
+          <span class="badge info" id="enc-a"></span>
+          <span class="badge" id="rows-a"></span>
+        </div>
+        <div id="info-b" class="file-info" aria-live="polite" hidden>
+          <span class="file-info-name" id="name-b"></span>
+          <span class="badge ok" id="fmt-b"></span>
+          <span class="badge info" id="enc-b"></span>
+          <span class="badge" id="rows-b"></span>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="panel results-panel" aria-labelledby="result-title">
+          <div class="results-head">
+            <div>
+              <h2 id="result-title">비교 결과</h2>
+              <p id="result-summary" class="summary-text" aria-live="polite">아직 비교할 두 파일이 준비되지 않았습니다.</p>
+            </div>
+          </div>
+
+          <div id="result-empty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/><path d="M5.8 9h1.9M5.8 12.2h1.9M16.3 9h1.9M16.3 12.2h1.9"/></svg></div>
+            <strong>아직 비교한 표가 없습니다</strong>
+            <p>위 두 영역에 파일 A(원본)와 파일 B(이후)를 각각 끌어다 놓거나 <strong>파일 A 선택</strong>·<strong>파일 B 선택</strong>을 눌러 주세요. 파일이 없다면 <strong>예시 파일 체험</strong>으로 결과 화면을 먼저 볼 수 있습니다.</p>
+          </div>
+
+          <div id="result-area" hidden>
+            <div class="stats-grid" aria-label="비교 요약">
+              <div class="stat-card is-accent">
+                <span class="stat-label">추가된 행</span>
+                <span class="stat-value" id="stat-added">0</span>
+                <span class="stat-sub">파일 B에만 있는 키</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">삭제된 행</span>
+                <span class="stat-value" id="stat-removed">0</span>
+                <span class="stat-sub">파일 A에만 있는 키</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">변경된 행</span>
+                <span class="stat-value" id="stat-changed">0</span>
+                <span class="stat-sub">값이 달라진 행</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">변경된 셀</span>
+                <span class="stat-value" id="stat-cells">0</span>
+                <span class="stat-sub">이전 → 이후</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">동일 행</span>
+                <span class="stat-value" id="stat-same">0</span>
+                <span class="stat-sub">모든 값이 같은 행</span>
+              </div>
+            </div>
+
+            <p class="ca-security" role="note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span>서버 전송 0바이트 — 두 파일과 비교 결과는 이 기기 안에서만 처리되며 서버에 저장·전송되지 않습니다.</span></p>
+
+            <div id="diff-notes"></div>
+
+            <div class="dm-tabs" role="tablist" aria-label="결과 필터">
+              <button type="button" class="dm-tab is-active" data-tab="all" role="tab" aria-selected="true">전체 <span class="dm-tab-count">0</span></button>
+              <button type="button" class="dm-tab" data-tab="changed" role="tab" aria-selected="false">변경 <span class="dm-tab-count">0</span></button>
+              <button type="button" class="dm-tab" data-tab="added" role="tab" aria-selected="false">추가 <span class="dm-tab-count">0</span></button>
+              <button type="button" class="dm-tab" data-tab="removed" role="tab" aria-selected="false">삭제 <span class="dm-tab-count">0</span></button>
+              <button type="button" class="dm-tab" data-tab="same" role="tab" aria-selected="false">동일 <span class="dm-tab-count">0</span></button>
+            </div>
+
+            <h3 class="ca-section-title" id="diff-table-title">비교 결과 표</h3>
+            <div class="preview-wrap" id="diff-wrap" tabindex="0" role="region" aria-labelledby="diff-table-title">
+              <table class="preview-table" id="diff-table">
+                <thead id="diff-thead"></thead>
+                <tbody id="diff-tbody"></tbody>
+              </table>
+            </div>
+            <p class="preview-caption" id="diff-caption"></p>
+
+            <h3 class="ca-section-title" id="changes-title">변경된 셀 (이전 → 이후)</h3>
+            <p id="changes-empty" class="ca-empty-line">바뀐 셀이 없습니다. 두 파일의 값이 모두 같거나 추가·삭제만 있는 상태입니다.</p>
+            <div id="changes-wrap" hidden>
+              <ul id="changes-list" class="dm-change-list" aria-labelledby="changes-title"></ul>
+            </div>
+            <p id="changes-caption" class="ca-caption" hidden></p>
+
+            <div class="ca-actions">
+              <button type="button" class="btn primary" id="download-csv" disabled>⬇ 결과 CSV 다운로드</button>
+              <button type="button" class="btn ghost" id="download-xlsx" disabled>⬇ 결과 XLSX 다운로드</button>
+            </div>
+            <p id="status" class="sr-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </section>
+
+        <aside class="panel settings-panel" aria-labelledby="settings-title">
+          <details class="settings-fold" id="settings-fold" open>
+            <summary class="settings-summary">
+              <h2 id="settings-title">비교 설정</h2>
+            </summary>
+            <div class="settings-body">
+              <div class="field-group">
+                <label for="key-a">비교 기준 키 열 (파일 A)</label>
+                <select id="key-a"><option value="-1">파일을 먼저 불러와 주세요</option></select>
+                <p class="field-hint">사원번호·상품코드·이메일처럼 두 파일에 공통으로 있는 열을 고르세요. 이 열의 값으로 행을 짝지어 비교합니다(VLOOKUP 대용).</p>
+              </div>
+              <div class="field-group">
+                <label for="key-b">파일 B의 키 열</label>
+                <select id="key-b"><option value="-1">파일을 먼저 불러와 주세요</option></select>
+                <p class="field-hint">이름이 같으면 자동으로 맞춥니다. 열 이름이 다르면 직접 골라 주세요.</p>
+              </div>
+
+              <hr class="panel-divider">
+              <div class="field-group">
+                <label for="encoding-select">CSV 인코딩</label>
+                <select id="encoding-select">
+                  <option value="auto" selected>자동 감지 (UTF-8 / EUC-KR·CP949)</option>
+                  <option value="utf-8">UTF-8</option>
+                  <option value="euc-kr">EUC-KR(CP949)</option>
+                </select>
+                <p class="field-hint">한국에서 만든 CSV는 EUC-KR(CP949)인 경우가 많아 자동으로 판별합니다. 엑셀(.xlsx)에는 적용되지 않습니다.</p>
+              </div>
+
+              <label class="check-line is-plain" for="opt-header">
+                <input type="checkbox" id="opt-header" checked>
+                <span class="check-text"><strong>첫 행을 열 이름(헤더)으로 사용</strong><small>두 파일 모두에 적용됩니다. 끄면 열 위치(1번째 열 = 열 1)로 비교합니다.</small></span>
+              </label>
+
+              <button type="button" class="btn ghost block" id="reset-btn">초기화</button>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ad-slot" data-ad-slot="diff-merge-after-result" aria-hidden="true"></div></div>
+
+  <section class="section content-section" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="guide-title">두 표 비교·키 병합 사용 방법</h2>
+        <p>파일 A와 B를 키로 짝지으면 무엇이 추가·삭제·변경됐는지 한눈에 보입니다</p>
+      </div>
+      <p class="guide-intro">두 표를 대조할 때 엑셀 VLOOKUP을 쓰면 한쪽에 있는지만 확인하고, 빠진 행이나 바뀐 값은 눈으로 하나씩 찾아야 합니다. 이 도구는 파일 A(원본)와 파일 B(이후)를 <strong>브라우저 안에서만</strong> 읽어 공통 키로 행을 짝짓고, <strong>추가된 행 · 삭제된 행 · 바뀐 셀(이전 → 이후) · 동일 행</strong>을 건수와 함께 보여 줍니다. 파일과 비교 결과는 서버로 1바이트도 보내지 않습니다.</p>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">1</span>두 파일 올리기와 키 열 고르기</h3>
+          <p>파일 A에는 기준이 되는 원본을, 파일 B에는 나중에 바뀐 파일을 올립니다. <code>.csv</code>·<code>.tsv</code>·<code>.xlsx</code>·<code>.xls</code>를 지원하며 파일당 최대 10MB, 데이터 20,000행까지 비교합니다. CSV는 <strong>UTF-8 / EUC-KR(CP949)</strong>을 자동으로 판별해 한글이 깨지지 않게 읽고, 엑셀 파일은 첫 번째 시트를 사용합니다. 두 파일이 올라오면 헤더 이름과 값 모양을 보고 사번·상품코드·이메일처럼 키로 쓸 만한 열을 <strong>자동으로 추정</strong>합니다. 다른 열로 비교하려면 설정의 <strong>비교 기준 키 열</strong>에서 직접 고르면 그 자리에서 다시 계산합니다. 파일 B에 같은 이름의 열이 있으면 B의 키 열도 자동으로 맞춰지고, 이름이 다를 때만 직접 지정합니다.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">2</span>헤더 자동 맞춤과 네 가지 상태</h3>
+          <p>두 파일의 열은 <strong>헤더 이름 기준</strong>으로 맞춥니다. 열 순서가 달라도 이름이 같으면 같은 열로 보고, 한쪽에만 있는 열은 새 열(또는 빠진 열)로 처리해 빈 값과 비교합니다. 첫 행이 열 이름이 아니면 <strong>첫 행을 열 이름(헤더)으로 사용</strong>을 꺼 주세요. 키로 짝지어진 행은 네 가지 중 하나로 분류됩니다. 파일 A에만 있으면 <strong>삭제</strong>, B에만 있으면 <strong>추가</strong>, 둘 다 있고 모든 값이 같으면 <strong>동일</strong>, 둘 다 있지만 한 칸이라도 다르면 <strong>변경</strong>입니다. 키가 빈 행이나 중복 키는 건수만 안내하고 건너뜁니다.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">3</span>변경된 셀(이전 → 이후) 읽는 법</h3>
+          <p>변경된 행은 표에서 바뀐 칸마다 <strong>이전 값(취소선 주황)</strong>과 <strong>이후 값(진한 주황)</strong>을 나란히 보여 줍니다. 표 아래 <strong>변경된 셀</strong> 목록에는 어느 행(키)의 어느 열이 무엇에서 무엇으로 바뀌었는지만 따로 모아, 수십 행이 바뀌어도 확인할 항목을 빠르게 찾을 수 있습니다. 값 비교는 앞뒤 공백을 지우고 하며 띄어쓰기 차이는 다른 값으로 봅니다. 위의 필터 탭(전체·변경·추가·삭제·동일)을 누르면 해당 상태의 행만 남기고 건수도 함께 보여 줍니다. 미리보기 표는 상위 100행까지 보여 주지만 저장 파일에는 전체 결과가 들어갑니다.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step" aria-hidden="true">4</span>결과 CSV·XLSX 저장과 VLOOKUP 대용 팁</h3>
+          <p>결과 파일의 열은 <strong>상태, 키, 비교 열(이후 값 기준, 삭제된 행은 원본 값), 변경 내역</strong> 순서입니다. 변경 내역 칸에는 <code>단가: 59000 → 62000</code>처럼 바뀐 셀을 한 줄로 적어 두어 엑셀에서 필터만 켜도 변동 항목을 추릴 수 있습니다. CSV는 <strong>UTF-8 BOM</strong>을 붙여 엑셀에서 한글이 깨지지 않게 하고, XLSX는 셀 값을 텍스트로 저장해 사번·우편번호 앞자리 0을 잃지 않습니다. 엑셀 VLOOKUP은 한쪽에 있는지만 확인할 수 있지만, 이 도구는 양쪽에만 있는 행(추가·삭제)까지 함께 보여 주므로 명단 대조, 월별 단가 변경, 거래처 코드 갱신에 쓰기 좋습니다.</p>
+        </article>
+      </div>
+
+      <div class="guide-card ca-rules-card">
+        <h3>비교 결과 4가지 상태</h3>
+        <div class="table-wrap ca-rules">
+          <table>
+            <thead>
+              <tr><th>상태</th><th>뜻</th><th>표에 표시되는 값</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge dm-status s-added">추가</span></td><td>파일 B에만 있는 키</td><td>파일 B의 값</td></tr>
+              <tr><td><span class="badge dm-status s-removed">삭제</span></td><td>파일 A에만 있는 키</td><td>파일 A의 값</td></tr>
+              <tr><td><span class="badge dm-status s-changed">변경</span></td><td>양쪽에 있으나 셀 값이 다름</td><td>바뀐 칸은 이전 → 이후로 주황 강조, 나머지는 B 값</td></tr>
+              <tr><td><span class="badge dm-status s-same">동일</span></td><td>양쪽에 있고 모든 칸이 같음</td><td>파일 B의 값</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ca-rules-note">분류 순서는 <strong>삭제 → 변경 → 동일 → 추가</strong>로 표에 나열되며, 필터 탭을 누르면 상태별 건수와 해당 행만 볼 수 있습니다.</p>
+      </div>
+
+      <div class="callout">
+        <h3>두 표를 서버로 보내지 않는 이유</h3>
+        <p>급여 명단, 고객 연락처, 거래처 단가표처럼 두 파일을 대조해야 하는 표에는 남에게 보여 주기 어려운 정보가 들어 있습니다. 이 도구는 파일 읽기·키 맞추기·비교·결과 저장까지 모두 브라우저 안에서 처리하며 파일 내용을 서버로 전송하거나 저장소에 남기지 않습니다. 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용하고, 두 파일과는 무관합니다. 네트워크를 끊은 비행기 모드에서도 예시 체험과 비교·저장이 그대로 동작합니다. <a href="https://www.law.go.kr/법령/개인정보보호법">개인정보보호법</a> 제29조가 정한 안전성 확보 조치의 첫걸음은 필요 없는 곳에 자료를 보내지 않는 것입니다.</p>
+      </div>
+
+      <div class="callout">
+        <h3>실무 팁 — 키가 겹치거나 비어 있을 때</h3>
+        <p>키 값이 같은 행이 여럿이면 먼저 나온 행만 비교하고 겹친 건수를 결과 위에 알려 줍니다. 키가 비어 있는 행도 건너뛰고 몇 건인지 표시하니, 사번이나 상품코드가 빠진 행은 원본에서 먼저 채워 주세요. 숫자 코드가 <code>1001</code>과 <code>1001.0</code>처럼 다르게 저장돼 있으면 변경으로 잡힐 수 있으니, 필요하면 원본에서 서식을 텍스트로 맞춘 뒤 다시 비교해 주세요.</p>
+      </div>
+
+      <div class="callout">
+        <h3>참고한 공식 자료</h3>
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/개인정보보호법">국가법령정보센터 — 개인정보보호법(제29조 안전조치 의무 등)</a></li>
+          <li><a href="https://www.pipc.go.kr/">개인정보보호위원회 — 개인정보 안전성 확보조치 기준 안내</a></li>
+          <li><a href="https://www.kisa.or.kr/">한국인터넷진흥원(KISA) — 개인정보 기술적·관리적 보호조치 안내</a></li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <h3>더 읽어 보기</h3>
+        <p>여러 파일을 하나로 합치거나 시트를 나누려면 <a href="./merge-split.html">여러 파일 합치기·시트 분리</a>, 비교 결과를 공유하기 전에 연락처·주민번호를 가리려면 <a href="./mask-sheet.html">개인정보 자동 마스킹</a>으로 이어서 처리하세요. EUC-KR(CP949) CSV가 엑셀에서 깨졌다면 <a href="./guide-euckr.html">엑셀 CSV 한글 깨짐 해결 가이드</a>, 형식 변환은 <a href="./index.html">엑셀·CSV 변환기</a>에서 할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section content-section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p>파일 전송 여부, 지원 형식, 동작 기준에 대해 많이 묻는 것들</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>두 파일이 서버로 전송되나요?</summary>
+          <div class="faq-a"><p>아니요. 파일 읽기, 키 맞추기, 비교, 결과 CSV·XLSX 저장까지 모두 브라우저 안에서 처리합니다. 두 파일과 비교 결과는 서버로 전송되거나 저장되지 않으며, 페이지에 표시되는 광고(Google AdSense)만 별도의 외부 스크립트를 사용합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>어떤 파일을 올릴 수 있나요?</summary>
+          <div class="faq-a"><p>엑셀(.xlsx·.xls), CSV, TSV 파일을 지원하며 파일당 최대 10MB, 데이터 20,000행까지 비교합니다. CSV·TSV는 UTF-8과 EUC-KR(CP949) 인코딩을 자동으로 감지하고, 엑셀 파일은 첫 번째 시트를 읽습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>비교 기준 키 열은 어떻게 정하나요?</summary>
+          <div class="faq-a"><p>두 파일을 올리면 헤더 이름(사번·코드·이메일·이름 등)과 값 모양을 보고 키 열을 자동으로 추정합니다. 결과가 다르면 설정의 ‘비교 기준 키 열’에서 직접 고르면 되고, 파일 B에 같은 이름의 열이 있으면 B의 키 열도 자동으로 따라갑니다. 이름이 다르면 B의 키 열을 따로 고를 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>추가·삭제·변경은 어떤 기준으로 판정하나요?</summary>
+          <div class="faq-a"><p>선택한 키 값으로 두 파일의 행을 짝짓습니다. 파일 A에만 있는 키는 삭제, B에만 있는 키는 추가, 양쪽에 있으면서 비교 열의 값이 하나라도 다르면 변경, 모두 같으면 동일입니다. 값 비교는 앞뒤 공백을 지우고 하며, 열은 헤더 이름이 같으면 같은 열로 맞춥니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>키가 중복되거나 비어 있는 행은 어떻게 되나요?</summary>
+          <div class="faq-a"><p>키가 같은 행이 여러 개면 먼저 나온 행만 비교하고 겹친 건수를 결과 위에 안내합니다. 키가 비어 있는 행은 비교에서 건너뛰고 몇 건인지 알려 줍니다. 누락된 키는 원본 파일에서 채운 뒤 다시 올려 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>결과 파일에는 무엇이 들어가나요?</summary>
+          <div class="faq-a"><p>상태, 키, 비교 열의 값(추가는 B 값, 삭제는 A 값, 변경은 이후 값), 변경 내역 열이 들어갑니다. 변경 내역에는 ‘열 이름: 이전 → 이후’ 형식으로 바뀐 셀이 모두 적힙니다. CSV는 UTF-8 BOM으로, XLSX는 앞자리 0을 지키도록 모든 셀을 텍스트로 저장합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>엑셀 VLOOKUP을 대신할 수 있나요?</summary>
+          <div class="faq-a"><p>네. VLOOKUP은 한쪽 표에 값이 있는지만 확인하지만, 이 도구는 양쪽에만 있는 행(추가·삭제)과 바뀐 셀까지 이전 값과 이후 값으로 함께 보여 줍니다. 사원 명단 대조, 월별 단가표 비교, 거래처 코드 갱신 확인에 활용해 보세요.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section content-section" id="related" aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+        <p>표 비교와 함께 엑셀·CSV 정리, 개인정보 가리기, 변환까지 이어서 처리하세요.</p>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="./merge-split.html">
+          <strong>여러 파일 합치기 · 시트 분리 → ZIP</strong>
+          <span class="rc-desc">최대 20개 파일을 헤더 이름 기준으로 하나로 합치고, 다중 시트 엑셀은 시트별 CSV 묶음 ZIP으로 나눕니다.</span>
+          <span class="rc-go">합치기·분리 도구 열기 →</span>
+        </a>
+        <a class="related-card" href="./mask-sheet.html">
+          <strong>엑셀·CSV 개인정보 자동 마스킹</strong>
+          <span class="rc-desc">전화번호·이메일·주민번호·카드·계좌번호 열을 자동 감지해 부분 마스킹하고 전/후 비교로 확인한 뒤 저장합니다.</span>
+          <span class="rc-go">개인정보 마스킹 열기 →</span>
+        </a>
+        <a class="related-card" href="./index.html">
+          <strong>엑셀·CSV 변환기</strong>
+          <span class="rc-desc">XLSX·CSV·TSV·JSON 형식 변환과 빈 행·중복 행 제거, 정렬, 열 선택을 브라우저에서 처리합니다.</span>
+          <span class="rc-go">엑셀·CSV 변환기 열기 →</span>
+        </a>
+        <a class="related-card" href="./card-analyzer.html">
+          <strong>카드 명세서 CSV 소비 해부기</strong>
+          <span class="rc-desc">카드 명세서를 고정비·큰 지출·반복 결제 의심으로 자동 분류하고 비중 차트와 정리된 CSV를 만듭니다.</span>
+          <span class="rc-go">소비 해부기 열기 →</span>
+        </a>
+        <a class="related-card" href="./guide-euckr.html">
+          <strong>엑셀 CSV 한글 깨짐 해결 가이드</strong>
+          <span class="rc-desc">EUC-KR(CP949) CSV를 엑셀로 열 때 한글이 깨지는 원인과 3초 해결법을 정리했습니다.</span>
+          <span class="rc-go">해결 가이드 보기 →</span>
+        </a>
+        <a class="related-card" href="https://modudot.com/tools">
+          <strong>모두닷 전체 도구</strong>
+          <span class="rc-desc">문서·이미지·생활·금융·비즈니스 도구를 한눈에 보고 바로 이동합니다.</span>
+          <span class="rc-go">전체 도구 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ad-slot" data-ad-slot="diff-merge-bottom" aria-hidden="true"></div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <div><strong>모두닷</strong><small>생활에 필요한 작은 도구들</small></div>
+    </div>
+    <nav class="footer-links" aria-label="정책 및 안내">
+      <a href="https://modudot.com/">모두닷 홈</a>
+      <a href="./about.html">사이트 소개</a>
+      <a href="./privacy.html">개인정보 처리방침</a>
+      <a href="./terms.html">이용약관</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2027 모두닷. 모든 도구는 무료로 제공됩니다. 문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+    <span>최종 검토일 2027-01-03 · 모든 엑셀·CSV 처리는 이용자의 브라우저 안에서만 이뤄집니다.</span>
+  </div>
+</footer>
+
+<script src="./vendor/xlsx.full.min.js?v=20" defer></script>
+<script src="./core.js?v=20" defer></script>
+<script src="./diff-core.js?v=20" defer></script>
+<script src="./diff-merge.js?v=20" defer></script>
+<script src="./pwa.js?v=20" defer></script>
+</body>
+</html>
