@@ -7,6 +7,7 @@
 
 <title>페이지를 찾을 수 없습니다 — 모두닷 엑셀·CSV 변환기</title>
 <meta name="robots" content="noindex, follow">
+<meta name="google-adsense-account" content="ca-pub-3354868182171200">
 <meta name="theme-color" content="#0b2545">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>
@@ -19,6 +20,16 @@ p{margin:0 0 20px;color:#cddcef;font-size:.94rem;line-height:1.6}
 a.btn{display:inline-block;background:#0e9f6e;color:#fff;font-weight:700;font-size:.92rem;padding:11px 20px;border-radius:10px;text-decoration:none}
 a.btn:hover{background:#0a7d57}
 </style>
+<style>
+/* 쿠키·맞춤형 광고 안내 — 첫 방문 1회, 슬림 하단 고지 (루트 modudot.com 과 동일 톤) */
+.ck-note{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:#fff;border:1px solid #cfd8e6;border-radius:14px;box-shadow:0 12px 30px rgba(11,37,69,.18);padding:12px 14px;font-size:.82rem;line-height:1.55;color:#344054}
+.ck-note .ck-text{margin:0;flex:1 1 260px;min-width:0}
+.ck-note a{color:#1c4d80;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.ck-note .ck-ok{flex:0 0 auto;margin-left:auto;min-width:64px;padding:8px 16px;border:0;border-radius:10px;background:#0b2545;color:#fff;font:inherit;font-size:.82rem;font-weight:700;line-height:1.2;cursor:pointer}
+.ck-note .ck-ok:hover,.ck-note .ck-ok:focus-visible{background:#1c4d80}
+@media (max-width:480px){.ck-note{left:8px;right:8px;bottom:8px;padding:11px 12px}}
+@media print{.ck-note{display:none!important}}
+</style>
 </head>
 <body>
   <div class="box">
@@ -27,5 +38,46 @@ a.btn:hover{background:#0a7d57}
     <p>주소가 바뀌었거나 없는 페이지입니다. 모두닷 엑셀·CSV 변환기에서 엑셀·CSV·JSON을 변환하고 정리해 보세요.</p>
     <a class="btn" href="https://sheettool.modudot.com/">엑셀·CSV 변환기 홈으로</a>
   </div>
+<script>
+/* 쿠키·맞춤형 광고 안내 — 첫 방문 1회. 닫으면 다시 표시하지 않으며 화면을 가로막지 않습니다. */
+(function () {
+  var KEY = "modudot_cookie_notice_v1";
+  var acked = false;
+  try { acked = window.localStorage.getItem(KEY) === "1"; } catch (err) {}
+  if (acked || document.getElementById("cookieNotice") || !document.body) return;
+  var bar = document.createElement("aside");
+  bar.id = "cookieNotice";
+  bar.className = "ck-note";
+  bar.setAttribute("role", "note");
+  bar.setAttribute("aria-label", "쿠키 및 맞춤형 광고 안내");
+  var text = document.createElement("p");
+  text.className = "ck-text";
+  text.appendChild(document.createTextNode("모두닷은 사이트 운영·광고 측정을 위해 Google 애드센스 쿠키를 사용할 수 있습니다. 맞춤형 광고는 "));
+  var adsLink = document.createElement("a");
+  adsLink.href = "https://adssettings.google.com/";
+  adsLink.target = "_blank";
+  adsLink.rel = "noopener noreferrer";
+  adsLink.textContent = "Google 광고 설정";
+  text.appendChild(adsLink);
+  text.appendChild(document.createTextNode("에서 끌 수 있고, 자세한 내용은 "));
+  var privacyLink = document.createElement("a");
+  privacyLink.href = "/privacy#cookies";
+  privacyLink.textContent = "개인정보 처리방침";
+  text.appendChild(privacyLink);
+  text.appendChild(document.createTextNode("에 있습니다."));
+  var okBtn = document.createElement("button");
+  okBtn.type = "button";
+  okBtn.className = "ck-ok";
+  okBtn.id = "cookieNoticeOk";
+  okBtn.textContent = "확인";
+  bar.appendChild(text);
+  bar.appendChild(okBtn);
+  document.body.appendChild(bar);
+  okBtn.addEventListener("click", function () {
+    try { window.localStorage.setItem(KEY, "1"); } catch (err) {}
+    if (bar.parentNode) bar.parentNode.removeChild(bar);
+  });
+})();
+</script>
 </body>
 </html>

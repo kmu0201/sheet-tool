@@ -146,8 +146,8 @@ def main():
     srcs = re.findall(r'<script[^>]+src="([^"]+)"', index)
     allowed = [s for s in srcs if s.startswith("https://pagead2.googlesyndication.com/") or s.startswith("./")]
     check(srcs == allowed, f"외부 스크립트는 AdSense뿐 ({srcs})")
-    check([s for s in srcs if s.startswith("./")] == ["./vendor/xlsx.full.min.js?v=18", "./euckr.js?v=18", "./core.js?v=18", "./app.js?v=18", "./pwa.js?v=18"],
-          "로컬 스크립트 로드 순서 xlsx → euckr → core → app → pwa · ?v=18")
+    check([s for s in srcs if s.startswith("./")] == ["./vendor/xlsx.full.min.js?v=19", "./euckr.js?v=19", "./core.js?v=19", "./app.js?v=19", "./pwa.js?v=19"],
+          "로컬 스크립트 로드 순서 xlsx → euckr → core → app → pwa · ?v=19")
     check(not re.search(r'<link[^>]+rel="stylesheet"[^>]+href="https?://|href="https?://[^"]+"[^>]*rel="stylesheet"', index), "외부 CSS/CDN 링크 없음")
     for cdn in ["cdn.jsdelivr.net", "unpkg.com", "cdnjs", "cdn.sheetjs.com"]:
         check(cdn not in index, f"index에 {cdn} 주소 없음")
@@ -281,7 +281,7 @@ def main():
     guide_srcs = re.findall(r'<script[^>]+src="([^"]+)"', guide_html)
     guide_allowed = [s for s in guide_srcs if s.startswith("https://pagead2.googlesyndication.com/") or s.startswith("./")]
     check(guide_srcs == guide_allowed, f"guide 외부 스크립트는 AdSense뿐 ({guide_srcs})")
-    check([s for s in guide_srcs if s.startswith("./")] == ["./pwa.js?v=18"], "guide 로컬 스크립트는 pwa.js만 (?v=18)")
+    check([s for s in guide_srcs if s.startswith("./")] == ["./pwa.js?v=19"], "guide 로컬 스크립트는 pwa.js만 (?v=19)")
     check('href="./index.html#tool"' in guide_html, "guide → 엑셀·CSV 변환기 CTA 버튼")
     check('href="./index.html#guide"' in guide_html, "guide → 사용 가이드 링크")
     check('href="./guide-euckr.html"' in index, "index → guide-euckr.html 내부 링크")
@@ -407,7 +407,7 @@ def main():
           "share.js: 거래 내역·가맹점·금액 요소 미참조(건수만 사용)")
     ca_body = (ROOT / "card-analyzer.html").read_text(encoding="utf-8")
     check('data-share-tool="card-analyzer"' in ca_body and "</svg> 공유</button>" in ca_body, "card-analyzer: 공유 버튼(data-share-tool=card-analyzer)")
-    check('<script src="./share.js?v=18" defer></script>' in ca_body, "card-analyzer: share.js?v=18 로드")
+    check('<script src="./share.js?v=19" defer></script>' in ca_body, "card-analyzer: share.js?v=19 로드")
     css_share = (ROOT / "styles.css").read_text(encoding="utf-8")
     check(".share-toast {" in css_share and ".share-btn[hidden]" in css_share, "CSS: 공유 버튼·토스트 스타일")
 
@@ -421,15 +421,15 @@ def main():
     check(not (ROOT / "manifest.json").exists(), "PWA: 개별 manifest.json 없음")
     check(all((ROOT / f).is_file() for f in ["icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"]), "PWA: 아이콘·파비콘 파일 유지")
     sw_js = (ROOT / "sw.js").read_text(encoding="utf-8") if (ROOT / "sw.js").is_file() else ""
-    check("const VERSION = 'v18';" in sw_js, "PWA sw.js: VERSION v18")
+    check("const VERSION = 'v19';" in sw_js, "PWA sw.js: VERSION v19")
     pwa_core = re.findall(r"'\./[^']*'", sw_js.split("const CORE = [")[1].split("];")[0]) if "const CORE = [" in sw_js else []
     check(len(pwa_core) >= 10 and all(c == "'./'" or (ROOT / c.strip("'").split("?")[0].lstrip("./")).exists() for c in pwa_core),
           f"PWA sw.js: 프리캐시 CORE {len(pwa_core)}개 모두 로컬 파일 존재")
-    check("'./styles.css?v=18'" in pwa_core and "'./app.js?v=18'" in pwa_core and "'./pwa.js?v=18'" in pwa_core,
-          "PWA sw.js: CORE CSS·JS ?v=18 버전 일치")
-    check("'./card-analyzer.html'" in pwa_core and "'./card-core.js?v=18'" in pwa_core and "'./card-analyzer.js?v=18'" in pwa_core,
+    check("'./styles.css?v=19'" in pwa_core and "'./app.js?v=19'" in pwa_core and "'./pwa.js?v=19'" in pwa_core,
+          "PWA sw.js: CORE CSS·JS ?v=19 버전 일치")
+    check("'./card-analyzer.html'" in pwa_core and "'./card-core.js?v=19'" in pwa_core and "'./card-analyzer.js?v=19'" in pwa_core,
           "PWA sw.js: CORE에 카드 명세서 소비 해부기(card-analyzer.html·card-core.js·card-analyzer.js) 포함")
-    check("'./share.js?v=18'" in pwa_core, "PWA sw.js: CORE에 share.js?v=18 포함")
+    check("'./share.js?v=19'" in pwa_core, "PWA sw.js: CORE에 share.js?v=19 포함")
     check("request.destination === 'style'" in sw_js and "request.destination === 'script'" in sw_js and "isCode" in sw_js,
           "PWA sw.js: CSS·JS network-first")
     check("'./guide-euckr.html'" in pwa_core, "PWA sw.js: 프리캐시 CORE에 guide-euckr.html 포함")
@@ -452,8 +452,8 @@ def main():
               and 'id="pwaInstallBtn"' not in body and 'id="pwaInstallTip"' not in body,
               f"PWA {pname}: 헤더 설치 링크 1개(/install)·옛 숨김 버튼/안내 패널 제거")
         check('<link rel="apple-touch-icon" href="./apple-touch-icon.png">' in body
-              and '<script src="./pwa.js?v=18" defer></script>' in body,
-              f"PWA {pname}: apple 아이콘·pwa.js?v=18 연결 유지")
+              and '<script src="./pwa.js?v=19" defer></script>' in body,
+              f"PWA {pname}: apple 아이콘·pwa.js?v=19 연결 유지")
 
     # 통일 헤더: 모두닷 홈과 같은 유리 네이비 1줄 (기존 2단 헤더 제거)
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -550,9 +550,9 @@ def main():
     check("100% 기기 내부 처리 — 파일이 서버로 전송되지 않습니다" in ca or "서버 전송 0바이트 — 카드 명세서 파일이 기기 밖으로 나가지 않습니다" in ca, "card: 히어로 로컬 보안 배지")
     ca_srcs = re.findall(r'<script[^>]+src="([^"]+)"', ca)
     check(all(s.startswith("https://pagead2.googlesyndication.com/") or s.startswith("./") for s in ca_srcs), f"card: 외부 스크립트는 AdSense뿐 ({ca_srcs})")
-    check([s for s in ca_srcs if s.startswith("./")] == ["./vendor/xlsx.full.min.js?v=18", "./core.js?v=18", "./card-core.js?v=18", "./card-analyzer.js?v=18", "./share.js?v=18", "./pwa.js?v=18"],
-          "card: 로컬 스크립트 순서 xlsx → core → card-core → card-analyzer → share → pwa · ?v=18")
-    check('<link rel="stylesheet" href="./styles.css?v=18">' in ca, "card: styles.css?v=18")
+    check([s for s in ca_srcs if s.startswith("./")] == ["./vendor/xlsx.full.min.js?v=19", "./core.js?v=19", "./card-core.js?v=19", "./card-analyzer.js?v=19", "./share.js?v=19", "./pwa.js?v=19"],
+          "card: 로컬 스크립트 순서 xlsx → core → card-core → card-analyzer → share → pwa · ?v=19")
+    check('<link rel="stylesheet" href="./styles.css?v=19">' in ca, "card: styles.css?v=19")
     for cdn in ["cdn.jsdelivr.net", "unpkg.com", "cdnjs", "cdn.sheetjs.com", "chart.js", "cdn"]:
         check(cdn not in ca.lower(), f"card: {cdn} 없음(외부 차트 라이브러리 미사용)")
     for dom_id in ["dropzone", "pick-btn", "file-input", "sample-btn", "file-alert", "file-info", "file-name",

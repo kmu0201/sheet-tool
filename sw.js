@@ -10,7 +10,7 @@
  *  - 다른 도메인(AdSense 등) 요청은 가로채지 않고 그대로 네트워크로 보냅니다.
  *  - 캐시 이름에 버전을 붙여, 새 워커가 설치되면 옛 캐시는 지웁니다.
  */
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE = 'modudot-sheettool-' + VERSION;
 
 const CORE = [
@@ -21,15 +21,15 @@ const CORE = [
   './about.html',
   './privacy.html',
   './terms.html',
-  './styles.css?v=18',
-  './core.js?v=18',
-  './app.js?v=18',
-  './card-core.js?v=18',
-  './card-analyzer.js?v=18',
-  './euckr.js?v=18',
-  './share.js?v=18',
-  './pwa.js?v=18',
-  './vendor/xlsx.full.min.js?v=18',
+  './styles.css?v=19',
+  './core.js?v=19',
+  './app.js?v=19',
+  './card-core.js?v=19',
+  './card-analyzer.js?v=19',
+  './euckr.js?v=19',
+  './share.js?v=19',
+  './pwa.js?v=19',
+  './vendor/xlsx.full.min.js?v=19',
   './favicon.svg',
   './icon-192.png',
   './icon-512.png',
